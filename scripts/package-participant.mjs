@@ -18,6 +18,7 @@ if (fs.existsSync(target) && fs.readdirSync(target).length)
 verifyPacket(root);
 const entries = [
   "src",
+  "server/verification-api.ts",
   "public",
   "tests",
   "package.json",
@@ -43,6 +44,8 @@ const entries = [
   "README.md",
   "scripts/bootstrap",
   "scripts/verify",
+  "scripts/check-quotes",
+  "scripts/check-quotes.mjs",
   "scripts/package-participant.mjs",
   "scripts/verify-participant.mjs",
   "docs/architecture.md",

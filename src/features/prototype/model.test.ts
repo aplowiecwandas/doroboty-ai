@@ -33,7 +33,16 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(4);
+  });
+  it("seeds three distinct submitted applications for the evidence example offer", () => {
+    const s = initialState();
+    const applications = s.applications.filter(
+      (application) => application.jobId === "20000000-0000-4000-8000-000000000004",
+    );
+    expect(applications).toHaveLength(3);
+    expect(new Set(applications.map((application) => application.candidateId)).size).toBe(3);
+    expect(applications.every((application) => application.stage === "submitted")).toBe(true);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();

@@ -30,7 +30,8 @@ function useStore() {
   }
   function run(action: Action) {
     try {
-      commit(transition(latest.current, action));
+      const next = transition(latest.current, action);
+      if (next !== latest.current) commit(next);
       return true;
     } catch (e) {
       setError(

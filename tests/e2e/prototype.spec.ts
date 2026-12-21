@@ -19,9 +19,9 @@ async function application(page: Page) {
   await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
 }
 
-for (const [name, filename] of [
-  ["Anna Kowalska", "anna-kowalska-cv-v1.pdf"],
-  ["Marek Nowak", "marek-nowak-cv-v1.pdf"],
+for (const [name, filename, jobSlug, jobTitle] of [
+  ["Anna Kowalska", "anna-kowalska-cv-v1.pdf", "ai-product-manager", "AI Product Manager"],
+  ["Marek Nowak", "marek-nowak-cv-v1.pdf", "ai-operations-specialist", "AI Operations Specialist"],
 ]) {
   test(`${name} has the same local PDF in profile, application and employer detail`, async ({
     page,
@@ -56,7 +56,7 @@ for (const [name, filename] of [
     );
     await page.screenshot({ path: `artifacts/${filename}-mobile.png`, fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto("/#/aplikuj/ai-operations-specialist");
+    await page.goto(`/#/aplikuj/${jobSlug}`);
     await expect(downloadLink).toHaveAttribute("href", href!);
     await expect(page.getByRole("link", { name: "Otwórz CV (PDF)", exact: false })).toHaveAttribute(
       "target",
@@ -67,7 +67,7 @@ for (const [name, filename] of [
       .fill("Mam doświadczenie w rozwoju produktów i automatyzacji obsługi zgłoszeń.");
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
-    await page.getByRole("link", { name: "AI Operations Specialist", exact: true }).click();
+    await page.getByRole("link", { name: jobTitle, exact: true }).click();
     await page.getByRole("tab", { name: "CV", exact: true }).click();
     await expect(downloadLink).toHaveAttribute("href", href!);
     const id = page.url().split("/").pop();
@@ -140,6 +140,7 @@ test("published job → saved offer/draft → submitted application → employer
   await expect(page.getByText("Match Score: 84%", { exact: true })).toBeVisible();
   await choose(page, "Karolina Wiśniewska");
   await page.getByRole("link", { name: "Kandydaci", exact: true }).click();
+  await page.getByLabel("Szukaj kandydata lub oferty").fill("Product Designer do automatyzacji");
   await page.getByRole("link", { name: "Anna Kowalska", exact: true }).click();
   await page
     .getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)")

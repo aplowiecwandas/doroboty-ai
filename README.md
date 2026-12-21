@@ -1,6 +1,6 @@
 # DoRoboty.ai — AIPH3 prototype
 
-A frontend-only job marketplace for participants to extend and test. Built with React, TypeScript and Vite, using Base UI components. The required visual direction for new and changed screens is the accepted Poster People design system.
+A job marketplace with a static build for participants to extend and test. Built with React, TypeScript and Vite, using Base UI components. The required visual direction for new and changed screens is the accepted Poster People design system.
 
 ## Design system — start here for UI work
 
@@ -26,7 +26,15 @@ npm run dev
 
 Open http://127.0.0.1:3001. No environment file, account, database or additional service is required. Package installation requires access to the npm registry.
 
-Select Anna or Marek as a candidate, Karolina or Tomasz as an employer, or the instructor. Publish a job, apply, switch person and record the employer decision. Changes survive reload in this browser; settings provide export, import and reset. AI and scores simulate prepared scenarios. Use example CVs only.
+Select Anna or Marek as a candidate, Karolina or Tomasz as an employer, or the instructor. Publish a job, apply, switch person and record the employer decision. Changes survive reload in this browser; settings provide export, import and reset. Use example CVs only.
+
+### Optional generation for verification questions
+
+In local development, create a `.env.local` file in the project root and set `OPENROUTER_API_KEY` there. Optionally set `OPENROUTER_MODEL` to a model that supports structured JSON responses. The default is `anthropic/claude-haiku-5.5`. Restart `npm run dev` after changing the file. The Node endpoint reads credentials only from `.env.local`, which Git ignores. The browser build and scenario export do not contain the key.
+
+As Karolina, open **Moje oferty → AI Operations Specialist**. Saving an added or changed question sends its text and the three bundled fictional candidates’ materials to OpenRouter. Use only example information in the question. The prepared suggestions and local question saving also work without a key and in the static build.
+
+If generation fails, choose **Edytuj → Zapisz pytanie** on the saved question to try again.
 
 ## Build and verify
 

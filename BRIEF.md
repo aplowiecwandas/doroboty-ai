@@ -23,6 +23,8 @@ A participant can start with Node.js 24 and npm, extend the prototype and test a
 
 A shareable static build contains no secrets and provides no confidentiality between roles. Hosting is optional and provider-independent.
 
+The local Vite development server can optionally generate evidence responses for recruitment verification questions through OpenRouter. It uses bundled fictional materials only. The static build works with prepared suggestions and local question editing.
+
 ## Learning
 
 Participants investigate user needs, choose a solution, change the prototype and test it with a real person. The historical case distinguishes completed applications and text-based proxy scores from recruiting outcomes. Synthetic evidence does not establish product effectiveness.

@@ -1,0 +1,19 @@
+**Problem (z discovery):** rekruter bez wiedzy o AI nie potrafi przed rozmową ocenić, co kandydat zrobił sam. Opisy pisane z asystentem wyglądają podobnie dobrze, a match score przestał rozróżniać kandydatów (przy score ≥90 continue spadło z 58% do 18% po 1.06.2026).\
+**Sygnały:** wywiady F1, F3, F4 (F1: „nie potrafiłam tak ich sprawdzić”); dane: inflacja match score; konkurencja: scoring bez weryfikacji wkładu. Decyzja D01 z Super Sprintu.\
+**Dla kogo:** rekruter/HR po stronie pracodawcy, bez wiedzy technicznej o AI.\
+**Rozwiązanie:** Tłumacz kompetencji. Przy aplikacji rekruter zadaje pytanie o kandydata i dostaje odpowiedź z cytatem z materiałów kandydata, źródłem i etykietą: _potwierdzone / niepewne / brak dowodu_.\
+**Zadanie w teście:** „Masz 3 aplikacje na rolę AI. Sprawdź, co każdy kandydat zrobił sam, i zdecyduj, kogo zaprosić na rozmowę.”\
+**Prototyp działa, jeśli:** rekruter otwiera aplikację, wybiera lub wpisuje pytanie, widzi odpowiedź z cytatem, źródłem i etykietą, a potem przenosi kandydata z etapu „W przeglądzie” do „Zaproszenie na rozmowę” albo „Proces zakończony”. Zmiana jest widoczna w „Zestawieniu dowodów” oferty i na liście kandydatów.\
+**Po czym poznam, że pomysł działa (test z użytkownikami, E01):** rekruter umie uzasadnić wybór dowodem z odpowiedzi, a jego decyzje są zgodne z oceną osoby technicznej częściej niż bez tłumacza.\
+**Dane prototypu:** dane kandydatów są fikcyjne. Niezmienione propozycje korzystają z odpowiedzi przygotowanych ręcznie. Przy lokalnie skonfigurowanym OpenRouter zapis zmienionej propozycji lub własnego pytania uruchamia generowanie odpowiedzi na podstawie tych samych przykładowych materiałów.\
+**Obserwacja, która zmieni kierunek:** rekruter ignoruje etykiety albo nie ufa cytatom i nadal wybiera kandydata po samym opisie.
+
+## Decyzje projektowe
+
+1. **Design system:** wizualnie stosujemy wyłącznie Poster People z repozytorium (`docs/design-system/agent-kit`). Ze skilla `doroboty-ui` korzystamy tylko ze wzorca funkcjonalnego Tłumacza: pytanie, cytat, źródło, etykieta „Potwierdzone / Niepewne / Brak dowodu” i brak procentowego werdyktu. Nowe komponenty dopasowujemy wizualnie do Poster People.
+2. **Dane:** przygotowujemy fikcyjnych kandydatów tak, by na jedną ofertę AI wpłynęły trzy aplikacje: jedna z mocnymi dowodami, jedna z niepewnymi i jedna bez dowodów. Wszystkie oznaczamy jako przykładowe dane prototypu.
+3. **MatchScore:** nie pokazujemy go w nowych widokach. W istniejących widokach zostaje mniej wyeksponowany, z dopiskiem „Dopasowanie tekstu – nie służy do oceny kompetencji”.
+4. **Decyzja rekrutera:** korzystamy z istniejących etapów i działań: „W przeglądzie” → „Zaproszenie na rozmowę” lub „Proces zakończony”. Nie dodajemy nowych przycisków decyzji.
+5. **Rozmieszczenie:** pytania weryfikacyjne umieszczamy w edycji oferty; dodajemy widok „Zestawienie dowodów” dla oferty; panel weryfikacji umieszczamy w szczegółach aplikacji po materiałach kandydata, przed notatką i działaniami; w szczegółach dodajemy wysuwany panel „Zapytaj AI-rekrutera”; na liście kandydatów pokazujemy tylko skrót „Sprawdź dowody”.
+6. **Kryterium techniczne:** rekruter przenosi kandydata do etapu „Zaproszenie na rozmowę” lub „Proces zakończony”, a zmiana jest widoczna w „Zestawieniu dowodów” oferty i na liście kandydatów.
+7. **Pytania w ofercie:** objaśnienie obok listy, na wąskim ekranie nad listą. Przy zapisie własnego lub zmienionego pytania dla oferty przykładowej lokalny serwis generuje odpowiedzi przez OpenRouter (domyślnie Claude Haiku 5.5). Kontekst kandydata pochodzi z fikcyjnych materiałów prototypu. Cytaty sprawdzamy w materiałach. Gdy odpowiedzi nie uda się przygotować, pytanie pozostaje zapisane z komunikatem „Brak przygotowanej odpowiedzi – sprawdzisz na rozmowie”. Nagłówek pokazuje liczbę zaakceptowanych pytań. Rekruter może cofnąć akceptację lub przywrócić usunięte pytanie z powiadomienia.

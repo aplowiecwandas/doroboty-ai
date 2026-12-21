@@ -7,6 +7,10 @@
     "bio": "Łączę badania użytkowników, eksperymenty i pracę z zespołami technicznymi.",
     "location": "Warszawa",
     "cv": "Anna Kowalska — Product Manager\n2022–2026: prowadzenie rozwoju narzędzi dla zespołów operacyjnych. Badania z 18 użytkownikami, priorytetyzacja i wdrożenie asystenta do zgłoszeń. Skrócenie czasu obsługi o 30%.\n2019–2022: Product Analyst. Analiza lejków i eksperymenty A/B.\nUmiejętności: discovery, analityka produktu, współpraca z inżynierami, prototypowanie AI.",
+    "exampleApplicationAnswer": "W pilotażu asystenta do zgłoszeń odpowiadałam za rozpisanie procesu z 18 użytkownikami i zebranie typowych wyjątków. Sama przygotowałam 40 przykładowych zgłoszeń z oczekiwaną odpowiedzią i ręcznie sprawdziłam wyniki; po poprawkach zgodność wzrosła z 34/40 do 38/40. W pilotażu średni czas obsługi spadł o 30%. Odpowiedzi niepewne zostawialiśmy do ręcznej obsługi.",
+    "examplePortfolioTitle": "Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+    "examplePortfolioDescription": "Przykładowy projekt prototypu dla zespołu operacyjnego. Rozpisałam z użytkownikami kroki i wyjątki procesu obsługi zgłoszeń. Ja przeprowadziłam 18 rozmów i przygotowałam zestaw 40 przykładowych zgłoszeń z oczekiwanymi odpowiedziami. Każdy wynik porównałam ręcznie z zestawem kontrolnym: 34/40 odpowiedzi spełniało kryteria przed poprawkami, a 38/40 po nich. W pilotażu średni czas obsługi skrócił się o 30%; przypadki niepewne trafiały do człowieka.",
+    "exampleDataLabel": "Przykładowe dane prototypu",
     "exampleScore": 84,
     "exampleSummary": "Doświadczenie w badaniach użytkowników i wdrażaniu automatyzacji. Warto porozmawiać o sposobie mierzenia efektów i współpracy z zespołem."
   },
@@ -20,6 +24,36 @@
     "cv": "Marek Nowak — Product Owner\n2021–2026: rozwój platformy B2B. Automatyzacja obsługi zgłoszeń i skrócenie czasu odpowiedzi o 25%. Prowadzenie warsztatów z użytkownikami, praca z backlogiem i zespołem wdrożeniowym.",
     "exampleScore": 72,
     "exampleSummary": "Doświadczenie w produktach B2B i automatyzacji obsługi. Podczas rozmowy warto doprecyzować zakres samodzielnych decyzji."
+  },
+  {
+    "id": "candidate-julia",
+    "role": "candidate",
+    "name": "Julia Krawczyk",
+    "headline": "Koordynatorka wdrożeń · narzędzia AI",
+    "bio": "Wspieram zespoły przy wdrażaniu narzędzi do obsługi powtarzalnych procesów.",
+    "location": "Warszawa",
+    "cv": "Julia Krawczyk — Koordynatorka wdrożeń\n2023–2026: udział we wdrożeniu asystenta AI do obsługi zgłoszeń w zespole operacyjnym. Współpraca z produktem, IT i obsługą klienta przy integracji formularza, CRM i modelu językowego.\n2020–2023: specjalistka ds. operacji. Praca z arkuszami, dokumentacją i zgłoszeniami.\nNarzędzia: Make, Google Sheets, CRM, API, ChatGPT.",
+    "exampleApplicationAnswer": "Wspólnie wdrożyliśmy asystenta AI połączonego z formularzem i CRM, żeby usprawnić obsługę zgłoszeń. Brałam udział w warsztatach mapowania procesu z zespołem operacji, gdzie rozpisaliśmy typowe ścieżki zgłoszeń; nie opisałam swojej konkretnej roli. Pracowałam przy uzgodnieniach między operacjami, produktem i IT oraz przy przygotowaniu dokumentacji. W projekcie korzystaliśmy z Make, arkuszy i API. Po wdrożeniu obsługa przyspieszyła. Nie mamy jednak liczb ani punktu odniesienia z okresu przed wdrożeniem. Zespół nadal rozwija to rozwiązanie.",
+    "examplePortfolioTitle": "Wdrożenie asystenta AI w obsłudze zgłoszeń",
+    "examplePortfolioDescription": "Wspólnie wdrożyliśmy asystenta AI połączonego z formularzem zgłoszeniowym i CRM. Projekt obejmował współpracę zespołu operacyjnego, produktu i IT oraz przygotowanie instrukcji dla osób korzystających z narzędzia. Integracja używała Make, arkuszy i API.",
+    "exampleDataLabel": "Przykładowe dane prototypu",
+    "exampleScore": 66,
+    "exampleSummary": "Materiały wskazują na udział we wdrożeniu narzędzia AI. Zakres samodzielnej pracy i rezultat wymagają doprecyzowania."
+  },
+  {
+    "id": "candidate-pawel",
+    "role": "candidate",
+    "name": "Paweł Mazur",
+    "headline": "Specjalista ds. automatyzacji · AI",
+    "bio": "Interesuję się wykorzystaniem nowoczesnych technologii w biznesie.",
+    "location": "Łódź",
+    "cv": "Paweł Mazur — Specjalista ds. automatyzacji\nKompetencje: AI, automatyzacja, n8n, Make, API, webhooki, JSON, arkusze kalkulacyjne, ChatGPT, analiza danych.\nNastawienie: innowacyjność, efektywność procesów, rozwój rozwiązań dla klientów.",
+    "exampleApplicationAnswer": "AI i automatyzacja zmieniają sposób pracy. Znam n8n, Make, API, webhooki i JSON. Lubię szukać innowacyjnych rozwiązań, które zwiększają efektywność i wspierają zespoły w codziennych zadaniach.",
+    "examplePortfolioTitle": "Portfolio automatyzacji i AI",
+    "examplePortfolioDescription": "Technologie: n8n, Make, API, webhooki, JSON, arkusze, ChatGPT. Obszary zainteresowań: automatyzacja procesów, analiza danych, innowacyjne zastosowania AI i efektywność zespołów.",
+    "exampleDataLabel": "Przykładowe dane prototypu",
+    "exampleScore": 48,
+    "exampleSummary": "Profil wymienia narzędzia i obszary zainteresowań, ale nie opisuje wykonanej pracy ani jej efektów."
   },
   {
     "id": "employer-brightlabs",

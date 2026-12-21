@@ -16,6 +16,7 @@ import { currentPerson, jobSchema } from "./model";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
+import { VerificationQuestionsEditor } from "./verification-questions-editor";
 
 export function EmployerJobs() {
   const { state } = usePrototype();
@@ -218,6 +219,7 @@ export function EmployerJobEditor() {
             }}
           />
         </Field>
+        {existing && <VerificationQuestionsEditor key={existing.id} jobId={existing.id} />}
         <div className="grid gap-4 sm:grid-cols-2">
           {(
             [

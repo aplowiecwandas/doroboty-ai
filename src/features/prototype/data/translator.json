@@ -1,0 +1,807 @@
+{
+  "exampleDataLabel": "Przykładowe dane prototypu",
+  "simulation": "Oceny i odpowiedzi zapisane w tym pliku są przygotowane ręcznie, a dane nie opisują realnych osób ani rekrutacji.",
+  "job": {
+    "id": "20000000-0000-4000-8000-000000000004",
+    "slug": "ai-operations-specialist",
+    "title": "AI Operations Specialist",
+    "company": "BrightLabs"
+  },
+  "questionSource": "Propozycja AI",
+  "additionalQuestions": [
+    "Jakie dane były potrzebne do automatyzacji i skąd je pozyskano?",
+    "Którą decyzję w procesie zostawiono człowiekowi i dlaczego?",
+    "Jak przygotowano zespół do korzystania z automatyzacji po wdrożeniu?",
+    "Jaką decyzję o zakresie automatyzacji podjął kandydat i dlaczego?"
+  ],
+  "assessmentCriteria": {
+    "ownContribution": "Czy materiały wskazują konkretne działanie tej osoby, odróżnione od pracy zespołu?",
+    "outcome": "Czy opisano rezultat i sposób jego ustalenia?",
+    "context": "Czy wiadomo, jaki proces, użytkownik lub problem był objęty pracą?",
+    "verifiability": "Czy podano szczegóły, próbkę, porównanie albo kontrolę, o które można dopytać?",
+    "fit": "Czy opisane doświadczenie wiąże się z zadaniami z oferty?"
+  },
+  "ratingScale": {
+    "Mocna": "Temat jest opisany konkretnie, z działaniem lub szczegółem, który wprost odpowiada na pytanie.",
+    "Częściowa": "Materiały odpowiadają na część pytania, ale pozostawiają ważną lukę, np. zakres własnej roli lub sposób pomiaru.",
+    "Słaba": "Temat pojawia się w materiałach, ale tylko ogólnikowo, bez szczegółów pozwalających ocenić odpowiedź.",
+    "Brak odpowiedzi": "Temat nie pojawia się w materiałach. Ustaw dowód na „brak dowodu”; nie dodawaj cytatu jako dowodu."
+  },
+  "candidates": [
+    {
+      "candidateId": "candidate-anna",
+      "name": "Anna Kowalska",
+      "evidenceLabel": "Potwierdzone",
+      "whatMaterialsConfirm": [
+        "Opisała własną pracę nad mapą procesu i rozmowy z 18 użytkownikami.",
+        "Podała test ręczny 40 zgłoszeń oraz zmianę wyniku z 34/40 do 38/40.",
+        "Podała rezultat pilotażu i ręczną obsługę przypadków niepewnych."
+      ],
+      "whatWeDoNotKnow": [
+        "Nie widzimy surowego zestawu testowego, definicji zgodności ani sposobu dobrania próby.",
+        "Nie znamy wartości bazowej czasu, okresu pomiaru ani udziału innych zmian w wyniku.",
+        "Nie wiemy, jak często występował błąd i kto podejmował decyzję o ręcznym przekazaniu sprawy."
+      ]
+    },
+    {
+      "candidateId": "candidate-julia",
+      "name": "Julia Krawczyk",
+      "evidenceLabel": "Niepewne",
+      "whatMaterialsConfirm": [
+        "Materiały opisują zespołowe wdrożenie asystenta AI połączonego z formularzem i CRM.",
+        "Julia mówi o udziale w warsztatach mapowania procesu i rozpisaniu typowych ścieżek zgłoszeń, ale nie opisuje własnej roli.",
+        "W odpowiedzi pada ogólne stwierdzenie, że po wdrożeniu obsługa przyspieszyła, bez liczb i punktu odniesienia.",
+        "Julia wymienia współpracę między operacjami, produktem i IT oraz przygotowanie dokumentacji."
+      ],
+      "whatWeDoNotKnow": [
+        "Nie wiadomo, które decyzje i zadania wykonała Julia osobiście, w tym jaka była jej rola podczas mapowania procesu.",
+        "Nie znamy wielkości deklarowanego przyspieszenia, punktu odniesienia ani metody pomiaru.",
+        "Nie opisano wyjątków procesu, testów odpowiedzi ani ręcznej ścieżki błędu."
+      ]
+    },
+    {
+      "candidateId": "candidate-pawel",
+      "name": "Paweł Mazur",
+      "evidenceLabel": "Brak dowodu",
+      "whatMaterialsConfirm": [
+        "Materiały wymieniają narzędzia i pojęcia: n8n, Make, API, webhooki, JSON, arkusze i ChatGPT.",
+        "Paweł deklaruje zainteresowanie automatyzacją i efektywnością."
+      ],
+      "whatWeDoNotKnow": [
+        "Nie opisano konkretnego procesu ani ukończonego projektu.",
+        "Nie wiadomo, co Paweł zrobił sam ani z kim współpracował.",
+        "Nie podano rezultatu, testu jakości, wyjątków ani sposobu obsługi błędów."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "process-context",
+      "question": "Jaki powtarzalny proces rozpisano z użytkownikami, w tym kroki i wyjątki?",
+      "source": "Propozycja AI",
+      "jobRequirement": "Rozpisanie procesu razem z użytkownikami: kroki, wyjątki, dane i miejsca wymagające decyzji.",
+      "evaluations": [
+        {
+          "candidateId": "candidate-anna",
+          "rating": "Mocna",
+          "evidence": "potwierdzone",
+          "rationale": "Cytat wprost mówi o rozpisaniu z użytkownikami kroków i wyjątków procesu obsługi zgłoszeń.",
+          "aspects": {
+            "ownContribution": "✓",
+            "outcome": "✗",
+            "context": "✓",
+            "verifiability": "✓",
+            "fit": "✓"
+          },
+          "thesis": "Materiały opisują mapę procesu i wymieniają kroki oraz wyjątki; warto poprosić Annę o przykład konkretnego wyjątku.",
+          "quote": "Rozpisałam z użytkownikami kroki i wyjątki procesu obsługi zgłoszeń.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "followUpQuestions": [
+            "Jakie dwa wyjątki wymagały innej ścieżki niż standardowe zgłoszenie?",
+            "Jak sprawdziliście z użytkownikami, że mapa obejmuje rzeczywisty przebieg pracy?"
+          ]
+        },
+        {
+          "candidateId": "candidate-julia",
+          "rating": "Częściowa",
+          "evidence": "niepewne",
+          "rationale": "Materiały mówią o udziale w warsztatach mapowania i rozpisaniu ścieżek, ale nie opisują konkretnej roli Julii ani wyjątków.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✓",
+            "verifiability": "✗",
+            "fit": "✓"
+          },
+          "thesis": "Julia uczestniczyła w warsztatach mapowania, lecz nie wiadomo, jaki miała wkład w opis kroków i wyjątków.",
+          "followUpQuestions": [
+            "Jakie typowe ścieżki i wyjątki rozpisaliście podczas warsztatów?",
+            "Którą część mapowania prowadziłaś osobiście?"
+          ],
+          "quote": "Brałam udział w warsztatach mapowania procesu z zespołem operacji, gdzie rozpisaliśmy typowe ścieżki zgłoszeń",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "rating": "Brak odpowiedzi",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o procesie rozpisanym z użytkownikami ani o jego wyjątkach.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✗",
+            "verifiability": "✗",
+            "fit": "✗"
+          },
+          "thesis": "Lista narzędzi nie opisuje procesu ani pracy z jego użytkownikami.",
+          "nearestFragment": {
+            "quote": "Technologie: n8n, Make, API, webhooki, JSON, arkusze, ChatGPT.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "followUpQuestions": [
+            "Opowiedz o procesie, który sam rozrysowałeś, wraz z jego wyjątkami.",
+            "Kto korzystał z tego procesu i jak sprawdziłeś jego przebieg?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal-contribution",
+      "question": "Co kandydat zrobił osobiście, a co należało do zespołu lub narzędzi?",
+      "source": "Propozycja AI",
+      "jobRequirement": "Samodzielne budowanie małych automatyzacji we współpracy z inżynierem i właścicielem procesu.",
+      "evaluations": [
+        {
+          "candidateId": "candidate-anna",
+          "rating": "Mocna",
+          "evidence": "potwierdzone",
+          "rationale": "Fragment zaczyna się od „Ja” i wskazuje konkretne działanie Anny. Zakres technicznego wdrożenia nadal warto rozdzielić podczas rozmowy.",
+          "aspects": {
+            "ownContribution": "✓",
+            "outcome": "✗",
+            "context": "✓",
+            "verifiability": "✓",
+            "fit": "✓"
+          },
+          "thesis": "Anna przypisuje sobie przeprowadzenie 18 rozmów; osobny fragment opisuje jej pracę nad testem.",
+          "quote": "Ja przeprowadziłam 18 rozmów i przygotowałam zestaw 40 przykładowych zgłoszeń",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "followUpQuestions": [
+            "Które elementy asystenta przygotowałaś samodzielnie, a które inżynier?",
+            "Pokaż przykład decyzji, którą podjęłaś po rozmowach z użytkownikami."
+          ]
+        },
+        {
+          "candidateId": "candidate-julia",
+          "rating": "Częściowa",
+          "evidence": "niepewne",
+          "rationale": "Julia opisuje swój udział w uzgodnieniach i dokumentacji, ale nie wskazuje konkretnego artefaktu ani decyzji, za które odpowiadała.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✓",
+            "verifiability": "✗",
+            "fit": "✓"
+          },
+          "thesis": "Materiały potwierdzają udział Julii, lecz nie rozdzielają jej pracy od pracy zespołu.",
+          "quote": "Pracowałam przy uzgodnieniach między operacjami, produktem i IT oraz przy przygotowaniu dokumentacji.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "followUpQuestions": [
+            "Jaki konkretny artefakt lub fragment integracji przygotowałaś sama?",
+            "Jaką decyzję podjęłaś bezpośrednio i jaki miałaś w niej zakres odpowiedzialności?"
+          ]
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "rating": "Brak odpowiedzi",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o działaniu projektowym wykonanym osobiście przez Pawła.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✗",
+            "verifiability": "✗",
+            "fit": "✗"
+          },
+          "thesis": "Wymienione umiejętności nie wskazują, co Paweł zrobił sam ani co należało do zespołu.",
+          "nearestFragment": {
+            "quote": "Znam n8n, Make, API, webhooki i JSON.",
+            "sourceField": "exampleApplicationAnswer",
+            "source": "Odpowiedź w aplikacji",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "followUpQuestions": [
+            "Jaki konkretny element automatyzacji zbudowałeś i co zrobiłeś przy nim osobiście?",
+            "Kto korzystał z rozwiązania i jaką część pracy wykonały inne osoby?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "question": "Jaki rezultat zmienił się po wdrożeniu i względem czego go porównano?",
+      "source": "Propozycja AI",
+      "jobRequirement": "Wybór powtarzalnego kroku i pomiar czasu przed wdrożeniem oraz po nim.",
+      "evaluations": [
+        {
+          "candidateId": "candidate-anna",
+          "rating": "Częściowa",
+          "evidence": "niepewne",
+          "rationale": "W materiałach podano zmianę o 30%, ale nie podano okresu ani grupy odniesienia, więc wielkości efektu nie można tu zweryfikować.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✓",
+            "context": "✓",
+            "verifiability": "✗",
+            "fit": "✓"
+          },
+          "thesis": "Anna opisuje skrócenie czasu obsługi, lecz materiały nie wyjaśniają, względem czego policzono 30%.",
+          "quote": "W pilotażu średni czas obsługi spadł o 30%.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "followUpQuestions": [
+            "Względem jakiego okresu lub grupy liczyliście skrócenie czasu obsługi o 30%?",
+            "Ile zgłoszeń objęto pomiarem i jakie inne zmiany mogły wpłynąć na wynik?"
+          ]
+        },
+        {
+          "candidateId": "candidate-julia",
+          "rating": "Słaba",
+          "evidence": "niepewne",
+          "rationale": "Materiały wspominają o przyspieszeniu obsługi, ale tylko ogólnikowo; nie podają liczb ani punktu odniesienia.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✓",
+            "context": "✓",
+            "verifiability": "✗",
+            "fit": "✓"
+          },
+          "thesis": "Julia twierdzi, że obsługa przyspieszyła, lecz skali i podstawy porównania nie da się ustalić.",
+          "followUpQuestions": [
+            "O ile przyspieszyła obsługa i jak to mierzyliście?",
+            "Jaki był okres lub grupa odniesienia przed wdrożeniem?"
+          ],
+          "quote": "Po wdrożeniu obsługa przyspieszyła.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "rating": "Brak odpowiedzi",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o rezultacie wykonanego projektu ani o jego pomiarze.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✗",
+            "verifiability": "✗",
+            "fit": "✗"
+          },
+          "thesis": "Ogólna deklaracja o efektywności nie podaje osiągniętego wyniku.",
+          "nearestFragment": {
+            "quote": "Lubię szukać innowacyjnych rozwiązań, które zwiększają efektywność i wspierają zespoły w codziennych zadaniach.",
+            "sourceField": "exampleApplicationAnswer",
+            "source": "Odpowiedź w aplikacji",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "followUpQuestions": [
+            "Jaki efekt osiągnąłeś w konkretnym procesie?",
+            "Jak wyglądał pomiar przed i po oraz kto potwierdził wynik?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-and-errors",
+      "question": "Jak sprawdzono jakość odpowiedzi i co działo się z błędem lub przypadkiem niepewnym?",
+      "source": "Propozycja AI",
+      "jobRequirement": "Sprawdzanie wyników automatyzacji i pozostawienie ręcznej ścieżki obsługi błędów.",
+      "evaluations": [
+        {
+          "candidateId": "candidate-anna",
+          "rating": "Mocna",
+          "evidence": "potwierdzone",
+          "rationale": "Anna opisuje własne przygotowanie zestawu, ręczne sprawdzenie oraz wynik przed i po poprawkach.",
+          "aspects": {
+            "ownContribution": "✓",
+            "outcome": "✓",
+            "context": "✓",
+            "verifiability": "✓",
+            "fit": "✓"
+          },
+          "thesis": "Materiały pokazują konkretną kontrolę jakości; kryterium zaliczenia i skład zestawu nadal warto zweryfikować.",
+          "quote": "Sama przygotowałam 40 przykładowych zgłoszeń z oczekiwaną odpowiedzią i ręcznie sprawdziłam wyniki; po poprawkach zgodność wzrosła z 34/40 do 38/40.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "followUpQuestions": [
+            "Jak brzmiało kryterium zaliczenia jednej odpowiedzi i kto zatwierdził zestaw?",
+            "Co uruchamiało ręczne przekazanie i jak sprawdzaliście, czy wyjątki nie giną?"
+          ]
+        },
+        {
+          "candidateId": "candidate-julia",
+          "rating": "Brak odpowiedzi",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o teście jakości odpowiedzi ani o ręcznej obsłudze błędów. Najbliższy fragment dotyczy przygotowania instrukcji dla użytkowników.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✓",
+            "verifiability": "✗",
+            "fit": "✓"
+          },
+          "thesis": "Instrukcja użytkownika nie potwierdza testowania wyników ani obsługi błędów.",
+          "nearestFragment": {
+            "quote": "przygotowanie instrukcji dla osób korzystających z narzędzia",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Wdrożenie asystenta AI w obsłudze zgłoszeń",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "followUpQuestions": [
+            "Jakie przypadki testowe wykorzystaliście i kto oceniał odpowiedzi?",
+            "Co robił pracownik, gdy odpowiedź asystenta była błędna lub niepewna?"
+          ]
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "rating": "Brak odpowiedzi",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o sprawdzaniu jakości wyników, błędach ani ręcznej ścieżce obsługi.",
+          "aspects": {
+            "ownContribution": "✗",
+            "outcome": "✗",
+            "context": "✗",
+            "verifiability": "✗",
+            "fit": "✗"
+          },
+          "thesis": "Wymienione obszary zainteresowań nie opisują testu ani kontroli wyniku.",
+          "nearestFragment": {
+            "quote": "Obszary zainteresowań: automatyzacja procesów, analiza danych, innowacyjne zastosowania AI i efektywność zespołów.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "followUpQuestions": [
+            "Jak wykrywałeś błędy w konkretnym wyniku automatyzacji?",
+            "Jaka była ręczna ścieżka obsługi, gdy system nie potrafił odpowiedzieć?"
+          ]
+        }
+      ]
+    }
+  ],
+  "aiRecruiterHints": [
+    {
+      "id": "personal-work",
+      "prompt": "Co kandydat zrobił sam?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "table",
+          "answer": "Anna wskazuje rozmowy z użytkownikami i przygotowanie zestawu testowego jako własne działania. Zakres integracji technicznej pozostaje do sprawdzenia.",
+          "evidence": "potwierdzone",
+          "rationale": "Zdanie w pierwszej osobie przypisuje Annie konkretne prace.",
+          "quote": "Ja przeprowadziłam 18 rozmów i przygotowałam zestaw 40 przykładowych zgłoszeń z oczekiwanymi odpowiedziami.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "whatWeDoNotKnow": [
+            "Nie wiadomo, które elementy integracji technicznej wykonała Anna, a które inżynier.",
+            "Nie znamy wszystkich decyzji przypisanych poszczególnym osobom."
+          ],
+          "followUp": "Który artefakt przygotowałaś samodzielnie i jak wpłynął na decyzję zespołu?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "table",
+          "answer": "Julia wspomina przygotowanie dokumentacji, ale nie wskazuje konkretnej części ani decyzji, za którą odpowiadała.",
+          "evidence": "niepewne",
+          "rationale": "Fragment wskazuje jej udział, lecz nie precyzuje własnego zakresu pracy.",
+          "quote": "przy przygotowaniu dokumentacji",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "whatWeDoNotKnow": [
+            "Nie wiadomo, jaki dokument lub fragment integracji przygotowała Julia.",
+            "Nie znamy rezultatu przypisanego do jej pracy."
+          ],
+          "followUp": "Pokaż konkretny fragment dokumentacji lub integracji, za który odpowiadałaś."
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o wykonanej przez Pawła pracy przy projekcie. Najbliższy fragment to deklarowana znajomość narzędzi.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o indywidualnym zadaniu ani ukończonym artefakcie.",
+          "nearestFragment": {
+            "quote": "Kompetencje: AI, automatyzacja, n8n, Make, API, webhooki, JSON, arkusze kalkulacyjne, ChatGPT, analiza danych.",
+            "sourceField": "cv",
+            "source": "CV – kompetencje",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie wiadomo, czy Paweł zbudował lub uruchomił automatyzację.",
+            "Nie znamy jego zakresu odpowiedzialności ani rezultatu."
+          ],
+          "followUp": "Opowiedz o jednym ukończonym usprawnieniu i swojej części pracy."
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "prompt": "Jaki proces i kontekst opisują materiały?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "list",
+          "answer": "Anna opisuje rozpisanie procesu z użytkownikami oraz kroki i wyjątki obsługi zgłoszeń.",
+          "evidence": "potwierdzone",
+          "rationale": "Cytat wprost mówi o mapie kroków i wyjątków.",
+          "quote": "W pilotażu asystenta do zgłoszeń odpowiadałam za rozpisanie procesu z 18 użytkownikami i zebranie typowych wyjątków.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "whatWeDoNotKnow": [
+            "Nie znamy listy konkretnych kroków ani przykładów wyjątków.",
+            "Nie wiadomo, kto zatwierdził mapę procesu."
+          ],
+          "followUp": "Pokaż na przykładzie jedno zgłoszenie standardowe i jedno wyjątkowe."
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "list",
+          "answer": "Julia mówi o udziale w warsztatach i wspólnym rozpisaniu typowych ścieżek zgłoszeń. Jej osobista rola i wyjątki procesu pozostają niejasne.",
+          "evidence": "niepewne",
+          "rationale": "Fragment potwierdza udział w mapowaniu, ale nie wskazuje, co Julia zrobiła ani jakie wyjątki rozpisano.",
+          "whatWeDoNotKnow": ["Nie znamy wyjątków procesu ani osobistej roli Julii."],
+          "followUp": "Którą część mapowania prowadziłaś i jakie wyjątki uwzględniliście?",
+          "quote": "rozpisaliśmy typowe ścieżki zgłoszeń",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o procesie analizowanym lub rozpisanym przez Pawła.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o procesie analizowanym lub rozpisanym przez Pawła.",
+          "nearestFragment": {
+            "quote": "Technologie: n8n, Make, API, webhooki, JSON, arkusze, ChatGPT.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie znamy procesu, jego użytkownika ani wyjątków."],
+          "followUp": "Z jakim powtarzalnym procesem pracowałeś i kto był jego użytkownikiem?"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "prompt": "Jaki rezultat lub zmianę można wskazać?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "table",
+          "answer": "Anna podaje skrócenie średniego czasu obsługi o 30%, ale nie wskazuje punktu odniesienia.",
+          "evidence": "niepewne",
+          "rationale": "Wartość zmiany jest podana, lecz porównanie nie jest opisane.",
+          "quote": "W pilotażu średni czas obsługi skrócił się o 30%",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "whatWeDoNotKnow": ["Nie znamy okresu, grupy odniesienia ani liczby spraw w pomiarze."],
+          "followUp": "Względem jakiego okresu lub grupy liczyliście skrócenie czasu obsługi o 30%?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "table",
+          "answer": "Julia mówi, że obsługa przyspieszyła, ale materiał nie podaje wielkości zmiany ani porównania.",
+          "evidence": "niepewne",
+          "rationale": "Jest jakościowa wzmianka o rezultacie, bez liczb i punktu odniesienia.",
+          "whatWeDoNotKnow": ["Nie znamy wielkości efektu, okresu pomiaru ani grupy odniesienia."],
+          "followUp": "O ile przyspieszyła obsługa i względem jakiego okresu lub grupy?",
+          "quote": "obsługa przyspieszyła.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "table",
+          "answer": "W materiałach nie ma informacji o osiągniętym wyniku projektu ani o pomiarze.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o osiągniętym wyniku projektu ani o pomiarze.",
+          "nearestFragment": {
+            "quote": "Nastawienie: innowacyjność, efektywność procesów, rozwój rozwiązań dla klientów.",
+            "sourceField": "cv",
+            "source": "CV – nastawienie",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie podano wyniku ani sposobu jego pomiaru."],
+          "followUp": "Jaki wynik osiągnąłeś w konkretnym projekcie i jak go zweryfikowano?"
+        }
+      ]
+    },
+    {
+      "id": "quality-test",
+      "prompt": "Jak sprawdzano jakość działania?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "table",
+          "answer": "Anna opisuje ręczne sprawdzenie 40 zgłoszeń i poprawę wyniku z 34/40 do 38/40.",
+          "evidence": "potwierdzone",
+          "rationale": "Materiał podaje zestaw, metodę kontroli i dwa wyniki.",
+          "quote": "Każdy wynik porównałam ręcznie z zestawem kontrolnym: 34/40 odpowiedzi spełniało kryteria przed poprawkami, a 38/40 po nich.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "whatWeDoNotKnow": ["Nie znamy kryteriów oceny ani składu zestawu kontrolnego."],
+          "followUp": "Kto ustalił oczekiwane odpowiedzi i jak rozstrzygaliście sporne przypadki?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "table",
+          "answer": "W materiałach nie ma informacji o teście jakości ani kontroli odpowiedzi. Najbliższy fragment wspomina instrukcję dla użytkowników.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o teście jakości ani kontroli odpowiedzi. Najbliższy fragment wspomina instrukcję dla użytkowników.",
+          "nearestFragment": {
+            "quote": "przygotowanie instrukcji dla osób korzystających z narzędzia",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Wdrożenie asystenta AI w obsłudze zgłoszeń",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie wiadomo, czy przygotowano testy lub przegląd odpowiedzi."],
+          "followUp": "Jak sprawdziliście poprawność odpowiedzi przed i po uruchomieniu?"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "table",
+          "answer": "W materiałach nie ma informacji o teście, kryteriach jakości ani kontroli wyniku.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o teście, kryteriach jakości ani kontroli wyniku.",
+          "nearestFragment": {
+            "quote": "ChatGPT, analiza danych.",
+            "sourceField": "cv",
+            "source": "CV – kompetencje",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie znamy żadnego przykładu testu ani obsługi błędu."],
+          "followUp": "Pokaż test, którego użyłeś do sprawdzenia konkretnego wyniku automatyzacji."
+        }
+      ]
+    },
+    {
+      "id": "exceptions",
+      "prompt": "Co wiadomo o wyjątkach i ręcznej ścieżce błędu?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "list",
+          "answer": "Anna wskazuje ręczne przejęcie przypadków niepewnych; nie opisuje progu ani dalszego procesu.",
+          "evidence": "potwierdzone",
+          "rationale": "Fragment wprost wskazuje ręczną obsługę niepewnych odpowiedzi.",
+          "quote": "Odpowiedzi niepewne zostawialiśmy do ręcznej obsługi.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "whatWeDoNotKnow": [
+            "Nie znamy progu niepewności ani osoby odpowiedzialnej za przekazanie."
+          ],
+          "followUp": "Kto przejmował przypadek i jak rozpoznawaliście, że automatyzacja powinna się zatrzymać?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o wyjątkach ani ręcznej ścieżce błędu. Najbliższy fragment wymienia narzędzia integracji.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o wyjątkach ani ręcznej ścieżce błędu. Najbliższy fragment wymienia narzędzia integracji.",
+          "nearestFragment": {
+            "quote": "W projekcie korzystaliśmy z Make, arkuszy i API.",
+            "sourceField": "exampleApplicationAnswer",
+            "source": "Odpowiedź w aplikacji",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie wiemy, czy był fallback lub procedura eskalacji."],
+          "followUp": "Co robił pracownik, gdy asystent nie rozumiał zgłoszenia?"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o obsłudze wyjątków ani błędów.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o obsłudze wyjątków ani błędów.",
+          "nearestFragment": {
+            "quote": "AI i automatyzacja zmieniają sposób pracy.",
+            "sourceField": "exampleApplicationAnswer",
+            "source": "Odpowiedź w aplikacji",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": ["Nie opisano działania systemu w przypadku błędu."],
+          "followUp": "Jak zaprojektowałbyś bezpieczną ręczną ścieżkę dla nierozpoznanego przypadku?"
+        }
+      ]
+    },
+    {
+      "id": "role-fit",
+      "prompt": "Które wymagania oferty mają poparcie w materiałach?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "table",
+          "answer": "Materiały wskazują doświadczenie w rozwoju narzędzi dla zespołów operacyjnych. Nie potwierdzają wszystkich elementów integracji ani adopcji.",
+          "evidence": "niepewne",
+          "rationale": "Kontekst pracy jest powiązany z ofertą, ale szczegóły zadań trzeba sprawdzić.",
+          "quote": "2022–2026: prowadzenie rozwoju narzędzi dla zespołów operacyjnych.",
+          "sourceField": "cv",
+          "source": "CV – doświadczenie 2022–2026",
+          "whatWeDoNotKnow": [
+            "Nie znamy dokładnego zakresu pracy nad integracją i instrukcją dla zespołu."
+          ],
+          "followUp": "Jak współpracowałaś z inżynierem i przygotowałaś zespół do codziennego używania rozwiązania?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "table",
+          "answer": "Materiały opisują udział we wdrożeniu asystenta AI dla zgłoszeń. Nie rozstrzygają indywidualnego wkładu ani wyniku.",
+          "evidence": "niepewne",
+          "rationale": "Kontekst roli jest powiązany z ofertą, ale zakres odpowiedzialności jest niejasny.",
+          "quote": "2023–2026: udział we wdrożeniu asystenta AI do obsługi zgłoszeń w zespole operacyjnym.",
+          "sourceField": "cv",
+          "source": "CV – doświadczenie 2023–2026",
+          "whatWeDoNotKnow": ["Nie znamy konkretnych zadań Julii ani rezultatu wdrożenia."],
+          "followUp": "Który fragment wdrożenia prowadziłaś i jak wspierałaś użytkowników po starcie?"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "table",
+          "answer": "W materiałach nie ma informacji o zastosowaniu wymienionych narzędzi przy wykonanym procesie.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o zastosowaniu wymienionych narzędzi przy wykonanym procesie.",
+          "nearestFragment": {
+            "quote": "Technologie: n8n, Make, API, webhooki, JSON, arkusze, ChatGPT.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie wiadomo, czy Paweł użył tych narzędzi w pracy z użytkownikami i procesem."
+          ],
+          "followUp": "Wybierz jedno wymienione narzędzie i opowiedz o ukończonym zadaniu, w którym go użyłeś."
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "prompt": "Czego nie wiemy na podstawie tych materiałów?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o wartości bazowej, okresie i grupie porównawczej dla wyniku o 30%.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o wartości bazowej, okresie i grupie porównawczej dla wyniku o 30%.",
+          "nearestFragment": {
+            "quote": "Skrócenie czasu obsługi o 30%.",
+            "sourceField": "cv",
+            "source": "CV – doświadczenie 2022–2026",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie znamy metodologii pomiaru, liczebności próby ani wpływu innych zmian."
+          ],
+          "followUp": "Czy możesz pokazać zanonimizowany przykład zestawu i objaśnić kryterium oceny?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "list",
+          "answer": "Wiadomo o udziale w mapowaniu i deklarowanym przyspieszeniu, ale materiały wprost nie określają roli Julii.",
+          "evidence": "potwierdzone",
+          "rationale": "Julia zaznacza, że nie opisała swojej konkretnej roli; wynik także nie ma liczby ani bazy.",
+          "whatWeDoNotKnow": [
+            "Nie znamy odpowiedzialności Julii za warsztaty.",
+            "Nie znamy wielkości ani metodologii pomiaru przyspieszenia.",
+            "Brakuje informacji o testach jakości i obsłudze błędów."
+          ],
+          "followUp": "Jaki konkretny rezultat uzyskaliście i jak oddzieliliście Twój wkład od pracy zespołu?",
+          "quote": "nie opisałam swojej konkretnej roli.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o ukończonym projekcie, własnym wkładzie, rezultacie ani kontroli jakości.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o ukończonym projekcie, własnym wkładzie, rezultacie ani kontroli jakości.",
+          "nearestFragment": {
+            "quote": "Obszary zainteresowań: automatyzacja procesów, analiza danych, innowacyjne zastosowania AI i efektywność zespołów.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie wiemy, czy Paweł zbudował automatyzację, kto z niej korzystał ani jak sprawdzono wynik."
+          ],
+          "followUp": "Czy możesz przejść przez jeden gotowy przykład pracy i pokazać, co dokładnie zrobiłeś?"
+        }
+      ]
+    },
+    {
+      "id": "interview-followup",
+      "prompt": "O co dopytać kandydata na rozmowie?",
+      "answers": [
+        {
+          "candidateId": "candidate-anna",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o okresie lub grupie porównawczej dla wyniku o 30%. Dopytanie powinno ustalić bazę pomiaru.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o okresie lub grupie porównawczej dla wyniku o 30%. Dopytanie powinno ustalić bazę pomiaru.",
+          "nearestFragment": {
+            "quote": "2019–2022: Product Analyst. Analiza lejków i eksperymenty A/B.",
+            "sourceField": "cv",
+            "source": "CV – doświadczenie 2019–2022",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie znamy okresu bazowego, grupy porównawczej ani liczby obserwacji."
+          ],
+          "followUp": "Względem jakiego okresu lub grupy liczyliście skrócenie czasu obsługi o 30%?"
+        },
+        {
+          "candidateId": "candidate-julia",
+          "format": "list",
+          "answer": "Dopytaj o liczby i punkt odniesienia, bo materiał podaje tylko jakościową zmianę.",
+          "evidence": "potwierdzone",
+          "rationale": "Materiał wprost zaznacza brak liczb i porównania przed wdrożeniem.",
+          "whatWeDoNotKnow": ["Nie znamy wartości bazowej, okresu ani liczby spraw w pomiarze."],
+          "followUp": "Jak zmierzyliście przyspieszenie i jaki był punkt odniesienia?",
+          "quote": "Nie mamy jednak liczb ani punktu odniesienia z okresu przed wdrożeniem.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji"
+        },
+        {
+          "candidateId": "candidate-pawel",
+          "format": "list",
+          "answer": "W materiałach nie ma informacji o konkretnym ukończonym projekcie do omówienia.",
+          "evidence": "brak dowodu",
+          "rationale": "W materiałach nie ma informacji o konkretnym ukończonym projekcie do omówienia.",
+          "nearestFragment": {
+            "quote": "Interesuję się wykorzystaniem nowoczesnych technologii w biznesie.",
+            "sourceField": "bio",
+            "source": "Profil kandydata",
+            "isEvidence": false,
+            "label": "Najbliższy fragment (nie jest dowodem)"
+          },
+          "whatWeDoNotKnow": [
+            "Nie znamy żadnego ukończonego przykładu ani sposobu sprawdzenia jakości."
+          ],
+          "followUp": "Pokaż przykład ukończonej automatyzacji i opisz, jak obsłużyłeś jej błąd."
+        }
+      ]
+    }
+  ],
+  "evidenceScale": {
+    "potwierdzone": "Materiały wprost opisują działanie lub rezultat odnoszący się do pytania.",
+    "niepewne": "Materiały częściowo odpowiadają na pytanie, ale brakuje ważnych szczegółów lub weryfikacji.",
+    "brak dowodu": "Materiały nie zawierają informacji odpowiadającej na pytanie."
+  },
+  "uiText": {
+    "assessmentNotice": "Ocena dotyczy tego, co potwierdzają materiały kandydata – nie jest oceną kompetencji ani decyzją rekrutacyjną."
+  }
+}

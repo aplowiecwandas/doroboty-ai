@@ -2,6 +2,18 @@ import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
+import {
+  availableVerificationSuggestions,
+  offerVerificationQuestions,
+  ownVerificationTextSchema,
+  verificationJobId,
+  verificationQuestionsSchema,
+  verificationTextSchema,
+  type GeneratedVerificationAnswer,
+  type NewQuestionSource,
+  type RemovedVerificationQuestion,
+  type VerificationQuestion,
+} from "./verification-questions";
 
 const id = z
   .string()
@@ -72,6 +84,10 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  exampleApplicationAnswer: text.optional(),
+  examplePortfolioTitle: shortText.optional(),
+  examplePortfolioDescription: text.optional(),
+  exampleDataLabel: shortText.optional(),
 });
 export const stages = [
   "submitted",
@@ -117,6 +133,7 @@ const applicationSchema = z.object({
   generatedAnswer: text,
   score: z.number().int().min(0).max(100),
   summary: text,
+  exampleDataLabel: shortText.optional(),
   stage: z.enum(stages),
   events: z
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
@@ -140,6 +157,7 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    verificationQuestions: z.record(id, verificationQuestionsSchema).default({}),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -160,6 +178,14 @@ export const stateSchema = z
       if (p.role === "employer" && (!p.companyId || !companyIds.has(p.companyId)))
         problem("Unknown employer company");
     for (const j of s.jobs) if (!companyIds.has(j.companyId)) problem("Unknown job company");
+    for (const [jobId, questions] of Object.entries(s.verificationQuestions)) {
+      if (
+        !jobs.has(jobId) ||
+        (jobId !== verificationJobId &&
+          questions.some((question) => question.source === "ai" || question.answers.length > 0))
+      )
+        problem("Invalid verification question offer");
+    }
     const keys = new Set<string>();
     for (const a of s.applications) {
       const key = `${a.candidateId}:${a.jobId}`;
@@ -197,6 +223,17 @@ export const stateSchema = z
 export type State = z.infer<typeof stateSchema>;
 export type Person = State["people"][number];
 export type Application = State["applications"][number];
+type VerificationChange =
+  | { kind: "add"; revision: string; text: string; source?: NewQuestionSource }
+  | { kind: "edit"; questionId: string; revision: string; text: string }
+  | { kind: "accept" | "unaccept" | "remove"; questionId: string }
+  | { kind: "restore"; removed: RemovedVerificationQuestion }
+  | {
+      kind: "answers";
+      questionId: string;
+      revision: string;
+      answers: GeneratedVerificationAnswer[];
+    };
 export type Action =
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
@@ -213,6 +250,7 @@ export type Action =
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
+  | { type: "verification_question"; jobId: string; change: VerificationChange }
   | { type: "company"; name: string; description: string };
 
 export function initialState(): State {
@@ -244,6 +282,31 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  const operationsJob = state.jobs.find((item) => item.slug === "ai-operations-specialist")!;
+  for (const [candidateId, applicationId, at] of [
+    ["candidate-anna", "application-anna-ai-operations", "2026-11-02T09:05:00.000Z"],
+    ["candidate-julia", "application-julia-ai-operations", "2026-11-02T09:10:00.000Z"],
+    ["candidate-pawel", "application-pawel-ai-operations", "2026-11-02T09:15:00.000Z"],
+  ]) {
+    const candidate = state.people.find((item) => item.id === candidateId)!;
+    state.applications.push({
+      id: applicationId,
+      candidateId: candidate.id,
+      jobId: operationsJob.id,
+      companyId: operationsJob.companyId,
+      jobTitle: operationsJob.title,
+      candidateName: candidate.name,
+      cv: candidate.cv,
+      answer: candidate.exampleApplicationAnswer!,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: candidate.exampleScore,
+      summary: candidate.exampleSummary,
+      exampleDataLabel: "Przykładowe dane prototypu",
+      stage: "submitted",
+      events: [{ stage: "submitted", at, note: "" }],
+    });
+  }
   return stateSchema.parse(state);
 }
 export function publishedJobs(state: State): JobWithCompany[] {
@@ -335,6 +398,70 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+  } else if (action.type === "verification_question") {
+    const { jobId, change } = action;
+    const mayEdit =
+      person?.role === "employer" &&
+      s.jobs.some((x) => x.id === jobId && x.companyId === person.companyId);
+    if (!mayEdit) {
+      if (change.kind === "answers") return state;
+      return fail("Wybierz ofertę własnej firmy.");
+    }
+    const questions = offerVerificationQuestions(s.verificationQuestions, jobId);
+    if (change.kind === "add") {
+      const source = change.source ?? "employer";
+      const schema = source === "employer" ? ownVerificationTextSchema : verificationTextSchema;
+      const text = schema.parse(change.text);
+      if (
+        source === "suggestion" &&
+        !availableVerificationSuggestions(jobId, questions).includes(text)
+      )
+        return fail("Ta podpowiedź nie jest już dostępna.");
+      const question: VerificationQuestion = {
+        id: change.revision,
+        text,
+        source,
+        accepted: true,
+        revision: change.revision,
+        answers: [],
+      };
+      questions.push(question);
+    } else if (change.kind === "restore") {
+      const { question, beforeId, afterId, index } = change.removed;
+      if (
+        questions.some(
+          (item) =>
+            item.id === question.id ||
+            (question.source === "suggestion" && item.text === question.text),
+        )
+      )
+        return state;
+      const before = questions.findIndex((item) => item.id === beforeId);
+      const after = questions.findIndex((item) => item.id === afterId);
+      const position = after >= 0 ? after : before >= 0 ? before + 1 : index;
+      questions.splice(position, 0, question);
+    } else {
+      const index = questions.findIndex((x) => x.id === change.questionId);
+      const question = questions[index];
+      if (change.kind === "answers") {
+        if (jobId !== verificationJobId || !question || question.revision !== change.revision)
+          return state;
+        const merged = new Map(question.answers.map((answer) => [answer.candidateId, answer]));
+        for (const answer of change.answers) merged.set(answer.candidateId, answer);
+        question.answers = [...merged.values()];
+      } else {
+        if (!question) return fail("Nie znaleziono pytania.");
+        if (change.kind === "remove") questions.splice(index, 1);
+        else if (change.kind === "accept" || change.kind === "unaccept")
+          question.accepted = change.kind === "accept";
+        else if (change.kind === "edit") {
+          const text = verificationTextSchema.parse(change.text);
+          if (question.text === text) return state;
+          Object.assign(question, { text, revision: change.revision, answers: [] });
+        }
+      }
+    }
+    s.verificationQuestions[jobId] = questions;
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);
