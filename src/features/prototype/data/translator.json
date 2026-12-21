@@ -65,18 +65,20 @@
       "evidenceLabel": "Brak dowodu",
       "whatMaterialsConfirm": [
         "Materiały wymieniają narzędzia i pojęcia: n8n, Make, API, webhooki, JSON, arkusze i ChatGPT.",
-        "Paweł deklaruje zainteresowanie automatyzacją i efektywnością."
+        "Paweł deklaruje zainteresowanie automatyzacją i efektywnością.",
+        "W portfolio ogólnie deklaruje, że sprawdzał poprawność odpowiedzi AI."
       ],
       "whatWeDoNotKnow": [
         "Nie opisano konkretnego procesu ani ukończonego projektu.",
         "Nie wiadomo, co Paweł zrobił sam ani z kim współpracował.",
-        "Nie podano rezultatu, testu jakości, wyjątków ani sposobu obsługi błędów."
+        "Nie podano rezultatu, sposobu sprawdzania jakości, wyjątków ani obsługi błędów."
       ]
     }
   ],
   "questions": [
     {
       "id": "process-context",
+      "shortLabel": "Proces",
       "question": "Jaki powtarzalny proces rozpisano z użytkownikami, w tym kroki i wyjątki?",
       "source": "Propozycja AI",
       "jobRequirement": "Rozpisanie procesu razem z użytkownikami: kroki, wyjątki, dane i miejsca wymagające decyzji.",
@@ -152,6 +154,7 @@
     },
     {
       "id": "personal-contribution",
+      "shortLabel": "Własny wkład",
       "question": "Co kandydat zrobił osobiście, a co należało do zespołu lub narzędzi?",
       "source": "Propozycja AI",
       "jobRequirement": "Samodzielne budowanie małych automatyzacji we współpracy z inżynierem i właścicielem procesu.",
@@ -227,6 +230,7 @@
     },
     {
       "id": "outcome",
+      "shortLabel": "Rezultat",
       "question": "Jaki rezultat zmienił się po wdrożeniu i względem czego go porównano?",
       "source": "Propozycja AI",
       "jobRequirement": "Wybór powtarzalnego kroku i pomiar czasu przed wdrożeniem oraz po nim.",
@@ -302,6 +306,7 @@
     },
     {
       "id": "quality-and-errors",
+      "shortLabel": "Jakość",
       "question": "Jak sprawdzono jakość odpowiedzi i co działo się z błędem lub przypadkiem niepewnym?",
       "source": "Propozycja AI",
       "jobRequirement": "Sprawdzanie wyników automatyzacji i pozostawienie ręcznej ścieżki obsługi błędów.",
@@ -354,9 +359,9 @@
         },
         {
           "candidateId": "candidate-pawel",
-          "rating": "Brak odpowiedzi",
-          "evidence": "brak dowodu",
-          "rationale": "W materiałach nie ma informacji o sprawdzaniu jakości wyników, błędach ani ręcznej ścieżce obsługi.",
+          "rating": "Słaba",
+          "evidence": "niepewne",
+          "rationale": "Paweł deklaruje, że sprawdzał poprawność odpowiedzi. Nie wymienia przypadków testowych, kryteriów jakości ani sposobu obsługi błędów.",
           "aspects": {
             "ownContribution": "✗",
             "outcome": "✗",
@@ -364,14 +369,10 @@
             "verifiability": "✗",
             "fit": "✗"
           },
-          "thesis": "Wymienione obszary zainteresowań nie opisują testu ani kontroli wyniku.",
-          "nearestFragment": {
-            "quote": "Obszary zainteresowań: automatyzacja procesów, analiza danych, innowacyjne zastosowania AI i efektywność zespołów.",
-            "sourceField": "examplePortfolioDescription",
-            "source": "Portfolio: Portfolio automatyzacji i AI",
-            "isEvidence": false,
-            "label": "Najbliższy fragment (nie jest dowodem)"
-          },
+          "thesis": "Materiały zawierają ogólną deklarację kontroli poprawności. Nie opisują, jak ją przeprowadzono.",
+          "quote": "Sprawdzałem, czy odpowiedzi AI są poprawne.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Portfolio automatyzacji i AI",
           "followUpQuestions": [
             "Jak wykrywałeś błędy w konkretnym wyniku automatyzacji?",
             "Jaka była ręczna ścieżka obsługi, gdy system nie potrafił odpowiedzieć?"
@@ -566,13 +567,13 @@
         {
           "candidateId": "candidate-pawel",
           "format": "table",
-          "answer": "W materiałach nie ma informacji o teście, kryteriach jakości ani kontroli wyniku.",
+          "answer": "Paweł deklaruje w portfolio, że sprawdzał odpowiedzi AI. Materiały nie pokazują, jak to robił.",
           "evidence": "brak dowodu",
-          "rationale": "W materiałach nie ma informacji o teście, kryteriach jakości ani kontroli wyniku.",
+          "rationale": "W materiałach nie ma informacji o metodzie testowania, kryteriach jakości ani o obsłudze błędów.",
           "nearestFragment": {
-            "quote": "ChatGPT, analiza danych.",
-            "sourceField": "cv",
-            "source": "CV – kompetencje",
+            "quote": "Sprawdzałem, czy odpowiedzi AI są poprawne.",
+            "sourceField": "examplePortfolioDescription",
+            "source": "Portfolio: Portfolio automatyzacji i AI",
             "isEvidence": false,
             "label": "Najbliższy fragment (nie jest dowodem)"
           },
@@ -802,6 +803,8 @@
     "brak dowodu": "Materiały nie zawierają informacji odpowiadającej na pytanie."
   },
   "uiText": {
+    "candidateOverviewTitle": "Przegląd kandydatów",
+    "candidateOverviewTestNotice": "Wersja testowa – odpowiedzi przygotowane; dla własnych pytań generuje AI",
     "assessmentNotice": "Ocena dotyczy tego, co potwierdzają materiały kandydata – nie jest oceną kompetencji ani decyzją rekrutacyjną."
   }
 }

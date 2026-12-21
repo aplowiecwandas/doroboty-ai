@@ -84,6 +84,11 @@ function verifyEvidence(item, label) {
 
 assert.equal(translator.exampleDataLabel, "Przykładowe dane prototypu");
 assert.equal(translator.questionSource, "Propozycja AI");
+assert.equal(translator.uiText.candidateOverviewTitle, "Przegląd kandydatów");
+assert.equal(
+  translator.uiText.candidateOverviewTestNotice,
+  "Wersja testowa – odpowiedzi przygotowane; dla własnych pytań generuje AI",
+);
 assert.ok(translator.ratingScale["Słaba"].includes("ogólnikowo"));
 assert.ok(translator.ratingScale["Brak odpowiedzi"].includes("nie pojawia się"));
 assert.equal(
@@ -91,6 +96,10 @@ assert.equal(
   "Ocena dotyczy tego, co potwierdzają materiały kandydata – nie jest oceną kompetencji ani decyzją rekrutacyjną.",
 );
 assert.equal(translator.questions.length, 4, "Expected four offer-derived questions");
+assert.deepEqual(
+  translator.questions.map(({ shortLabel }) => shortLabel),
+  ["Proces", "Własny wkład", "Rezultat", "Jakość"],
+);
 assert.equal(translator.candidates.length, 3, "Expected three example candidates");
 assert.deepEqual(
   new Set(candidateIds),
@@ -137,6 +146,12 @@ for (const question of translator.questions) {
   }
 }
 
+const pawelQuality = translator.questions
+  .find((question) => question.id === "quality-and-errors")
+  .evaluations.find((evaluation) => evaluation.candidateId === "candidate-pawel");
+assert.equal(pawelQuality.rating, "Słaba", "Paweł describes quality only in general terms");
+assert.equal(pawelQuality.evidence, "niepewne", "An unsupported declaration is not confirmed");
+
 assert.equal(translator.aiRecruiterHints.length, 8, "Expected eight recruiter-panel prompts");
 for (const hint of translator.aiRecruiterHints) {
   assert.ok(hint.prompt, `${hint.id}: missing prompt`);
@@ -158,5 +173,5 @@ for (const hint of translator.aiRecruiterHints) {
 }
 
 console.log(
-  `Checked 12 question assessments (${questionQuotes} direct quotes, ${questionNearestFragments} non-evidence fragments) and 24 recruiter-panel answers (${panelQuotes} direct quotes, ${panelNearestFragments} non-evidence fragments); all excerpts are literal and correctly labelled.`,
+  `Przegląd kandydatów: checked 12 question assessments (${questionQuotes} direct quotes, ${questionNearestFragments} non-evidence fragments) and 24 recruiter-panel answers (${panelQuotes} direct quotes, ${panelNearestFragments} non-evidence fragments); all excerpts are literal and correctly labelled.`,
 );

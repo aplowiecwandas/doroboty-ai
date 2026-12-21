@@ -24,7 +24,7 @@ it("loads the provider key exclusively from the project .env.local file", () => 
   }
 });
 
-it("uses one structured request with fixture materials and drops a fabricated quote", async () => {
+it("uses one structured request with fixture materials and turns a fabricated quote into no evidence", async () => {
   const answers = verificationMaterials.map(({ candidateId }, index) => ({
     candidateId,
     rating: index === 1 ? "Mocna" : "Brak odpowiedzi",
@@ -43,8 +43,17 @@ it("uses one structured request with fixture materials and drops a fabricated qu
   const output = await generateVerificationAnswers(question, { apiKey: "test-key" }, request);
   expect(output.map((answer) => answer.candidateId)).toEqual([
     answers[0].candidateId,
+    answers[1].candidateId,
     answers[2].candidateId,
   ]);
+  expect(output[1]).toMatchObject({
+    rating: "Brak odpowiedzi",
+    evidence: "brak dowodu",
+    quote: null,
+    sourceField: null,
+  });
+  expect(output[1].followUpQuestions).toHaveLength(2);
+  expect(JSON.stringify(output)).not.toContain(answers[1].quote);
   expect(request).toHaveBeenCalledTimes(1);
   const [url, options] = request.mock.calls[0];
   expect(url).toBe("https://openrouter.ai/api/v1/chat/completions");
@@ -67,6 +76,28 @@ it("uses one structured request with fixture materials and drops a fabricated qu
       verificationMaterials[0].materials.examplePortfolioDescription.text,
   });
   expect(options?.headers).toMatchObject({ Authorization: "Bearer test-key" });
+});
+
+it("keeps a literal quote and omits the candidate whose output is missing", async () => {
+  const { candidateId, materials } = verificationMaterials[0];
+  const quote = materials.examplePortfolioDescription.text.split(".")[0];
+  const answer = {
+    candidateId,
+    rating: "Mocna",
+    evidence: "potwierdzone",
+    rationale: "Materiały wskazują konkretne działanie.",
+    quote,
+    sourceField: "examplePortfolioDescription",
+    followUpQuestions: ["Jak wyglądał proces?", "Co dało się sprawdzić?"],
+  };
+  const request = vi
+    .fn<typeof fetch>()
+    .mockResolvedValue(
+      Response.json({ choices: [{ message: { content: JSON.stringify({ answers: [answer] }) } }] }),
+    );
+  await expect(
+    generateVerificationAnswers("Jak przebiegał proces?", { apiKey: "test-key" }, request),
+  ).resolves.toEqual([answer]);
 });
 
 it("fails generation if the provider is unavailable or responds with an invalid contract", async () => {

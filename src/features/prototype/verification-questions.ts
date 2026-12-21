@@ -3,6 +3,16 @@ import people from "./data/people.json" with { type: "json" };
 import translator from "./data/translator.json" with { type: "json" };
 
 export const verificationJobId = translator.job.id;
+export const verificationExampleDataLabel = translator.exampleDataLabel;
+export const verificationAssessmentNotice = translator.uiText.assessmentNotice;
+export const candidateOverviewTitle = translator.uiText.candidateOverviewTitle;
+export const candidateOverviewTestNotice = translator.uiText.candidateOverviewTestNotice;
+export const verificationRatingScale = translator.ratingScale;
+export const verificationEvidenceScale = {
+  potwierdzone: "Materiały wprost potwierdzają odpowiedź na pytanie.",
+  niepewne: "Materiały odnoszą się do pytania, ale pozostawiają istotną lukę.",
+  "brak dowodu": "Nie ma fragmentu materiałów, który można pokazać jako dowód.",
+};
 export const verificationEndpoint = "/api/prototype/verification-answers";
 export const missingVerificationAnswer = "Brak przygotowanej odpowiedzi – sprawdzisz na rozmowie";
 export const maxVerificationQuestions = 20;
@@ -51,6 +61,22 @@ export const verificationProviderSchema = z.strictObject({
 });
 export type GeneratedVerificationAnswer = z.infer<typeof generatedAnswerSchema>;
 
+const rejectedQuoteRationale = "Nie udało się potwierdzić cytatu w podanym materiale.";
+const citedAnswerSchema = z.object({
+  evidence: z.enum(["potwierdzone", "niepewne"]),
+  quote: z.string().nullable(),
+  sourceField: z.string().nullable(),
+});
+
+function hasLiteralQuote(
+  materials: (typeof verificationMaterials)[number]["materials"],
+  sourceField: string | null,
+  quote: string | null,
+) {
+  const field = sourceFields.find((name) => name === sourceField);
+  return !!field && !!quote && !!quote.trim() && materials[field].text.includes(quote);
+}
+
 function isGrounded(answer: GeneratedVerificationAnswer) {
   const candidate = verificationMaterials.find((item) => item.candidateId === answer.candidateId);
   if (!candidate) return false;
@@ -59,14 +85,13 @@ function isGrounded(answer: GeneratedVerificationAnswer) {
       answer.rating === "Brak odpowiedzi" &&
       answer.quote === null &&
       answer.sourceField === null &&
-      answer.rationale.startsWith("W materiałach nie ma informacji o")
+      (answer.rationale.startsWith("W materiałach nie ma informacji o") ||
+        answer.rationale === rejectedQuoteRationale)
     );
   }
   return (
     answer.rating !== "Brak odpowiedzi" &&
-    !!answer.quote?.trim() &&
-    answer.sourceField !== null &&
-    candidate.materials[answer.sourceField].text.includes(answer.quote!)
+    hasLiteralQuote(candidate.materials, answer.sourceField, answer.quote)
   );
 }
 
@@ -76,10 +101,36 @@ export const generatedAnswersSchema = z
   .refine((answers) => new Set(answers.map((answer) => answer.candidateId)).size === answers.length)
   .refine((answers) => answers.every(isGrounded));
 
-export function groundedVerificationAnswers(answers: GeneratedVerificationAnswer[]) {
-  return verificationMaterials.flatMap(({ candidateId }) => {
-    const matches = answers.filter((answer) => answer.candidateId === candidateId);
-    return matches.length === 1 && isGrounded(matches[0]) ? matches : [];
+export function groundedVerificationAnswers(answers: unknown[]): GeneratedVerificationAnswer[] {
+  return verificationMaterials.flatMap(({ candidateId, materials }) => {
+    const matches = answers.filter(
+      (answer) =>
+        answer !== null &&
+        typeof answer === "object" &&
+        "candidateId" in answer &&
+        answer.candidateId === candidateId,
+    );
+    if (matches.length !== 1) return [];
+    const parsed = generatedAnswerSchema.safeParse(matches[0]);
+    if (parsed.success && isGrounded(parsed.data)) return [parsed.data];
+
+    const claim = citedAnswerSchema.safeParse(matches[0]);
+    if (!claim.success || hasLiteralQuote(materials, claim.data.sourceField, claim.data.quote))
+      return [];
+    return [
+      {
+        candidateId,
+        rating: "Brak odpowiedzi",
+        evidence: "brak dowodu",
+        rationale: rejectedQuoteRationale,
+        quote: null,
+        sourceField: null,
+        followUpQuestions: [
+          "Który fragment materiałów odnosi się do tego pytania?",
+          "Jaki konkretny przykład możesz opisać podczas rozmowy?",
+        ],
+      },
+    ];
   });
 }
 
@@ -109,6 +160,24 @@ export const verificationQuestionsSchema = z
   );
 export type VerificationQuestion = z.infer<typeof verificationQuestionSchema>;
 export type NewQuestionSource = Exclude<VerificationQuestion["source"], "ai">;
+
+export function verificationQuestionHeading(question: VerificationQuestion) {
+  if (question.revision === null) {
+    const prepared = translator.questions.find((item) => item.id === question.id);
+    if (prepared) return prepared.shortLabel;
+  }
+  const text = question.text
+    .trim()
+    .replace(/\s+/gu, " ")
+    .replace(/[.!?…]+$/u, "");
+  const phrase = text.replace(/^(?:w jaki sposób|w jakim stopniu|jak|czy|co|kto|ile)\s+/iu, "");
+  const label = phrase || text || "Pytanie";
+  const capitalized = label[0].toLocaleUpperCase("pl") + label.slice(1);
+  if (capitalized.length <= 26) return capitalized;
+  const shortened = capitalized.slice(0, 25);
+  const wordBreak = capitalized[25] === " " ? 25 : shortened.lastIndexOf(" ");
+  return `${wordBreak > 0 ? shortened.slice(0, wordBreak) : shortened}…`;
+}
 export type RemovedVerificationQuestion = {
   question: VerificationQuestion;
   index: number;
@@ -146,6 +215,11 @@ export function offerVerificationQuestions(
   }));
 }
 
+export const unavailableVerificationAnswer = {
+  status: "unavailable",
+  message: missingVerificationAnswer,
+} as const;
+
 export function resolveVerificationAnswer(question: VerificationQuestion, candidateId: string) {
   if (question.revision === null) {
     const response = translator.questions
@@ -160,5 +234,5 @@ export function resolveVerificationAnswer(question: VerificationQuestion, candid
       return { status: "generated", response: { ...answer, source } } as const;
     }
   }
-  return { status: "unavailable", message: missingVerificationAnswer } as const;
+  return unavailableVerificationAnswer;
 }

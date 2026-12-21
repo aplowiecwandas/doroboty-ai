@@ -28,6 +28,9 @@ export function readLocalOpenRouterConfig(root: string): OpenRouterConfig {
 const completionSchema = z.object({
   choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1),
 });
+const providerResult = z.object({
+  answers: z.array(z.unknown()).max(verificationMaterials.length),
+});
 const providerResponseSchema = z.toJSONSchema(verificationProviderSchema, {
   target: "draft-7",
   override: ({ jsonSchema }) => {
@@ -92,7 +95,7 @@ export async function generateVerificationAnswers(
   });
   if (!response.ok) throw new Error("OpenRouter request failed");
   const completion = completionSchema.parse(await response.json());
-  const data = verificationProviderSchema.parse(JSON.parse(completion.choices[0].message.content));
+  const data = providerResult.parse(JSON.parse(completion.choices[0].message.content));
   return groundedVerificationAnswers(data.answers);
 }
 

@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { ArrowRight, Table2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormSelect } from "@/components/ui/form-select";
+import { cn } from "@/lib/utils";
 import {
   categoryLabels,
   functionLabels,
@@ -16,7 +18,33 @@ import { currentPerson, jobSchema } from "./model";
 import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
+import { candidateOverviewPath } from "./evidence-overview";
+import { candidateOverviewTitle } from "./verification-questions";
 import { VerificationQuestionsEditor } from "./verification-questions-editor";
+
+const offerListAction = cn(
+  buttonVariants({ variant: "outline", size: "xs" }),
+  "min-h-9 rounded-full px-3 pointer-coarse:min-h-10",
+);
+
+function EvidenceOverviewLink({ jobId, compact = false }: { jobId: string; compact?: boolean }) {
+  return (
+    <Link
+      to={candidateOverviewPath(jobId)}
+      className={
+        compact
+          ? cn(
+              offerListAction,
+              "bg-[var(--gui-color-1-transparent)] [--control-hover-bg:var(--gui-color-1)]",
+            )
+          : buttonVariants({ variant: "outline", size: "sm" })
+      }
+    >
+      {compact && <Table2 className="size-3.5" aria-hidden="true" />}
+      {candidateOverviewTitle}
+    </Link>
+  );
+}
 
 export function EmployerJobs() {
   const { state } = usePrototype();
@@ -37,7 +65,7 @@ export function EmployerJobs() {
         {jobs.length ? (
           jobs.map((job) => (
             <article key={job.id} className="prototype-panel">
-              <div className="flex flex-wrap justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div>
                   <Link
                     className="text-xl font-semibold text-[var(--gui-link)]"
@@ -50,12 +78,12 @@ export function EmployerJobs() {
                     {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
                   </p>
                 </div>
-                <Link
-                  to={`/oferty/${job.slug}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  Zobacz ofertę
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <EvidenceOverviewLink jobId={job.id} compact />
+                  <Link to={`/oferty/${job.slug}`} className={offerListAction}>
+                    Zobacz ofertę <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </article>
           ))
@@ -138,7 +166,9 @@ export function EmployerJobEditor() {
   }
   return (
     <>
-      <PageTitle>{existing ? "Edytuj ofertę" : "Nowa oferta"}</PageTitle>
+      <PageTitle action={existing && <EvidenceOverviewLink jobId={existing.id} />}>
+        {existing ? "Edytuj ofertę" : "Nowa oferta"}
+      </PageTitle>
       <form className="prototype-form" onSubmit={publish}>
         <Field label="Nazwa stanowiska">
           <Input

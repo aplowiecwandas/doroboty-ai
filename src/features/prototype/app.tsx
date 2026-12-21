@@ -15,6 +15,8 @@ import {
   ApplicationDetail,
 } from "./workspace";
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
+import { EvidenceOverviewPage } from "./evidence-overview-page";
+import { candidateOverviewSegment } from "./evidence-overview";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
 function AppRoutes() {
@@ -106,6 +108,22 @@ function AppRoutes() {
           element={
             <RequireRole role="employer">
               <EmployerJobEditor />
+            </RequireRole>
+          }
+        />
+        <Route
+          path={`app/oferty/:id/${candidateOverviewSegment}`}
+          element={
+            <RequireRole role="employer">
+              <EvidenceOverviewPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/oferty/:id/zestawienie"
+          element={
+            <RequireRole role="employer">
+              <Navigate to={`../${candidateOverviewSegment}`} relative="path" replace />
             </RequireRole>
           }
         />
