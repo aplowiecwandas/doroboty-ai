@@ -2,7 +2,6 @@ import { Toast } from "@base-ui/react/toast";
 import { Tooltip } from "@base-ui/react/tooltip";
 import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 import { Check, Pencil, Trash2, X, type LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { usePrototype } from "./store";
@@ -245,18 +244,13 @@ function VerificationQuestionsContent({ jobId }: { jobId: string }) {
   }
 
   return (
-    <section className="verification-questions" aria-labelledby={headingId}>
-      <div className="verification-questions__layout">
-        <div className="verification-questions__guide">
-          <div className="verification-questions__heading">
-            <h2 id={headingId}>Pytania weryfikacyjne</h2>
-            <Badge variant="outline" className="border border-current" role="status">
-              {acceptedCount} z {questions.length} zaakceptowane
-            </Badge>
-          </div>
+    <section className="form-card verification-questions" aria-labelledby={headingId}>
+      <header className="form-card__header verification-questions__header">
+        <div>
+          <h2 id={headingId}>Pytania weryfikacyjne</h2>
           <p>
-            Te pytania sprawdzimy w materiałach każdego kandydata. Ocena dotyczy tego, co
-            potwierdzają materiały – nie jest oceną kompetencji ani decyzją rekrutacyjną.
+            Sprawdzimy je w materiałach każdego kandydata. Ocena dotyczy tego, co potwierdzają
+            materiały – nie jest oceną kompetencji ani decyzją rekrutacyjną.
           </p>
           <p className="verification-questions__notice">
             {sampleOffer
@@ -264,103 +258,119 @@ function VerificationQuestionsContent({ jobId }: { jobId: string }) {
               : "Wersja testowa – odpowiedzi AI są dostępne dla oferty przykładowej"}
           </p>
         </div>
-        <div className="verification-questions__content">
-          {questions.length > 0 && (
-            <ul className="verification-questions__list" aria-label="Pytania dodane do oferty">
-              {questions.map((question, index) => {
-                const textId = `${headingId}-pytanie-${index}`;
-                const isEditing = draft?.questionId === question.id;
-                const generationStatus = question.revision
-                  ? pending[question.id] === question.revision
-                    ? "Przygotowywanie odpowiedzi…"
-                    : question.answers.length === verificationMaterials.length
-                      ? "Odpowiedzi przygotowane"
-                      : question.answers.length
-                        ? "Część odpowiedzi jest dostępna"
-                        : missingVerificationAnswer
-                  : "";
-                return (
-                  <li key={question.id} className="verification-questions__row">
-                    <div className="verification-questions__row-header">
-                      <div className="verification-questions__row-label">
-                        <h3>Pytanie {index + 1}</h3>
-                        {question.accepted && <Badge>Zaakceptowane</Badge>}
-                        {question.source === "employer" && (
-                          <span className="verification-questions__origin">Twoje pytanie</span>
-                        )}
-                        {question.source === "suggestion" && (
-                          <span className="verification-questions__origin">Z podpowiedzi</span>
-                        )}
-                      </div>
-                      {!isEditing && (
-                        <div
-                          className="verification-questions__row-actions"
-                          role="group"
-                          aria-labelledby={textId}
+        <span className="verification-questions__count" role="status">
+          <strong>{acceptedCount}</strong> z {questions.length} zaakceptowane
+        </span>
+      </header>
+      {questions.length > 0 && (
+        <ul className="verification-questions__list" aria-label="Pytania dodane do oferty">
+          {questions.map((question, index) => {
+            const textId = `${headingId}-pytanie-${index}`;
+            const isEditing = draft?.questionId === question.id;
+            const generationStatus = question.revision
+              ? pending[question.id] === question.revision
+                ? "Przygotowywanie odpowiedzi…"
+                : question.answers.length === verificationMaterials.length
+                  ? "Odpowiedzi przygotowane"
+                  : question.answers.length
+                    ? "Część odpowiedzi jest dostępna"
+                    : missingVerificationAnswer
+              : "";
+            return (
+              <li
+                key={question.id}
+                className="verification-questions__row"
+                data-accepted={question.accepted || undefined}
+              >
+                <div className="verification-questions__row-label">
+                  <h3>Pytanie {index + 1}</h3>
+                  {question.accepted ? (
+                    <span className="verification-questions__state">
+                      <Check aria-hidden="true" />
+                      Zaakceptowane
+                    </span>
+                  ) : (
+                    <span className="verification-questions__state" data-pending>
+                      Do akceptacji
+                    </span>
+                  )}
+                  {question.source === "employer" && (
+                    <span className="verification-questions__origin">Twoje pytanie</span>
+                  )}
+                  {question.source === "suggestion" && (
+                    <span className="verification-questions__origin">Z podpowiedzi</span>
+                  )}
+                </div>
+                <div className="verification-questions__row-value">
+                  {isEditing ? renderEditor(draft) : <p id={textId}>{question.text}</p>}
+                  <div className="verification-questions__status" role="status">
+                    {generationStatus}
+                  </div>
+                </div>
+                {!isEditing && (
+                  <div
+                    className="verification-questions__row-actions"
+                    role="group"
+                    aria-labelledby={textId}
+                  >
+                    <Tooltip.Provider delay={300}>
+                      {question.accepted ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="xs"
+                          aria-label="Cofnij akceptację"
+                          disabled={hasDraft}
+                          onClick={() => setAcceptance(question.id, false)}
                         >
-                          <Tooltip.Provider delay={300}>
-                            {question.accepted ? (
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="xs"
-                                aria-label="Cofnij akceptację"
-                                disabled={hasDraft}
-                                onClick={() => setAcceptance(question.id, false)}
-                              >
-                                Cofnij
-                              </Button>
-                            ) : (
-                              <QuestionAction
-                                label="Zaakceptuj"
-                                icon={Check}
-                                disabled={hasDraft}
-                                onClick={() => setAcceptance(question.id, true)}
-                              />
-                            )}
-                            <QuestionAction
-                              label="Edytuj"
-                              icon={Pencil}
-                              disabled={hasDraft}
-                              ref={(button) => {
-                                if (button) editRefs.current.set(question.id, button);
-                                else editRefs.current.delete(question.id);
-                              }}
-                              onClick={() =>
-                                setDraft({ questionId: question.id, text: question.text })
-                              }
-                            />
-                            <QuestionAction
-                              label="Usuń"
-                              icon={Trash2}
-                              disabled={hasDraft}
-                              onClick={() => remove(question.id, index)}
-                            />
-                          </Tooltip.Provider>
-                        </div>
+                          Cofnij
+                        </Button>
+                      ) : (
+                        <QuestionAction
+                          label="Zaakceptuj"
+                          icon={Check}
+                          disabled={hasDraft}
+                          onClick={() => setAcceptance(question.id, true)}
+                        />
                       )}
-                    </div>
-                    {isEditing ? renderEditor(draft) : <p id={textId}>{question.text}</p>}
-                    <div className="verification-questions__status" role="status">
-                      {generationStatus}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          <VerificationQuestionPicker
-            suggestions={availableVerificationSuggestions(jobId, questions)}
-            remaining={maxVerificationQuestions - questions.length}
-            editing={hasDraft}
-            hasQuestions={questions.length > 0}
-            focusRef={pickerFocusRef}
-            onAdd={addQuestion}
-          />
-          {questions.length >= maxVerificationQuestions && (
-            <p>Osiągnięto limit {maxVerificationQuestions} pytań.</p>
-          )}
-        </div>
+                      <QuestionAction
+                        label="Edytuj"
+                        icon={Pencil}
+                        disabled={hasDraft}
+                        ref={(button) => {
+                          if (button) editRefs.current.set(question.id, button);
+                          else editRefs.current.delete(question.id);
+                        }}
+                        onClick={() => setDraft({ questionId: question.id, text: question.text })}
+                      />
+                      <QuestionAction
+                        label="Usuń"
+                        icon={Trash2}
+                        disabled={hasDraft}
+                        onClick={() => remove(question.id, index)}
+                      />
+                    </Tooltip.Provider>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <div className="verification-questions__more">
+        <VerificationQuestionPicker
+          suggestions={availableVerificationSuggestions(jobId, questions)}
+          remaining={maxVerificationQuestions - questions.length}
+          editing={hasDraft}
+          hasQuestions={questions.length > 0}
+          focusRef={pickerFocusRef}
+          onAdd={addQuestion}
+        />
+        {questions.length >= maxVerificationQuestions && (
+          <p className="verification-questions__limit">
+            Osiągnięto limit {maxVerificationQuestions} pytań.
+          </p>
+        )}
       </div>
       <Toast.Portal>
         <Toast.Viewport

@@ -32,6 +32,26 @@
       "candidateId": "candidate-anna",
       "name": "Anna Kowalska",
       "evidenceLabel": "Potwierdzone",
+      "differentiators": [
+        {
+          "title": "Ręczna obsługa niepewnych odpowiedzi",
+          "offerExcerpt": "zostawisz ręczną ścieżkę obsługi błędów",
+          "relevance": "Pilotaż pozostawiał niepewne odpowiedzi do obsługi przez człowieka, zgodnie ze sposobem obsługi błędów opisanym w ofercie.",
+          "quote": "Odpowiedzi niepewne zostawialiśmy do ręcznej obsługi.",
+          "sourceField": "exampleApplicationAnswer",
+          "source": "Odpowiedź w aplikacji",
+          "followUpQuestion": "Po czym rozpoznawaliście niepewną odpowiedź i kto przejmował wtedy zgłoszenie?"
+        },
+        {
+          "title": "Zestaw kontrolny do testów",
+          "offerExcerpt": "sprawdzisz ich wyniki",
+          "relevance": "Anna podaje wynik porównania z zestawem kontrolnym przed poprawkami i po nich, co pokazuje sposób sprawdzania automatyzacji wymagany w ofercie.",
+          "quote": "Każdy wynik porównałam ręcznie z zestawem kontrolnym: 34/40 odpowiedzi spełniało kryteria przed poprawkami, a 38/40 po nich.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Asystent do zgłoszeń — mapa procesu i kontrola jakości",
+          "followUpQuestion": "Jak ustaliłaś kryteria zgodności i dobrałaś zgłoszenia do zestawu kontrolnego?"
+        }
+      ],
       "whatMaterialsConfirm": [
         "Opisała własną pracę nad mapą procesu i rozmowy z 18 użytkownikami.",
         "Podała test ręczny 40 zgłoszeń oraz zmianę wyniku z 34/40 do 38/40.",
@@ -47,6 +67,17 @@
       "candidateId": "candidate-julia",
       "name": "Julia Krawczyk",
       "evidenceLabel": "Niepewne",
+      "differentiators": [
+        {
+          "title": "Instrukcja dla zespołu przy wdrożeniu",
+          "offerExcerpt": "Pomożesz zespołowi zacząć z nich korzystać",
+          "relevance": "Projekt obejmował przygotowanie instrukcji dla zespołu, jak przewiduje oferta, a zakres osobistego wkładu Julii wymaga doprecyzowania.",
+          "quote": "Projekt obejmował współpracę zespołu operacyjnego, produktu i IT oraz przygotowanie instrukcji dla osób korzystających z narzędzia.",
+          "sourceField": "examplePortfolioDescription",
+          "source": "Portfolio: Wdrożenie asystenta AI w obsłudze zgłoszeń",
+          "followUpQuestion": "Którą część instrukcji przygotowałaś i jak sprawdziliście, czy pomagała pracownikom?"
+        }
+      ],
       "whatMaterialsConfirm": [
         "Materiały opisują zespołowe wdrożenie asystenta AI połączonego z formularzem i CRM.",
         "Julia mówi o udziale w warsztatach mapowania procesu i rozpisaniu typowych ścieżek zgłoszeń, ale nie opisuje własnej roli.",
@@ -63,6 +94,11 @@
       "candidateId": "candidate-pawel",
       "name": "Paweł Mazur",
       "evidenceLabel": "Brak dowodu",
+      "differentiators": [],
+      "differentiatorOpening": {
+        "topic": "jeden przykład automatyzacji z obsługą błędów",
+        "question": "Który krok automatyzacji udało Ci się wykonać samodzielnie i jak sprawdzono jego działanie?"
+      },
       "whatMaterialsConfirm": [
         "Materiały wymieniają narzędzia i pojęcia: n8n, Make, API, webhooki, JSON, arkusze i ChatGPT.",
         "Paweł deklaruje zainteresowanie automatyzacją i efektywnością.",

@@ -1,0 +1,187 @@
+/* Offer editor: calm cards with label | field rows, sticky publish column. */
+.offer-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+}
+.offer-editor__main {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.offer-editor__aside {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+.form-card {
+  min-width: 0;
+  padding: 26px 28px 8px;
+  border: 1px solid var(--pp-ink);
+  border-radius: var(--pp-radius-large);
+  background: var(--pp-surface);
+  container-type: inline-size;
+}
+.form-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--pp-line);
+}
+.form-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--pp-font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+.form-card__header p,
+.form-card__muted {
+  color: var(--pp-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 18px 0;
+}
+.form-row + .form-row {
+  border-top: 1px solid var(--pp-line);
+}
+.form-row__label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.form-row__label span {
+  color: var(--pp-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.form-row__value {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.form-card textarea,
+.form-card input {
+  font-size: 15px;
+}
+.form-card textarea {
+  min-height: 88px;
+}
+.form-card textarea.form-row__long {
+  min-height: 260px;
+  line-height: 1.6;
+}
+.form-row__inline-action {
+  justify-self: start;
+}
+.form-proposal {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-left: 2px solid var(--pp-action);
+  background: color-mix(in srgb, var(--pp-fact) 40%, var(--pp-surface));
+  border-radius: 0 var(--pp-radius-small) var(--pp-radius-small) 0;
+}
+.form-proposal__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pp-muted);
+}
+.form-proposal__text {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.form-proposal [data-slot="button"] {
+  justify-self: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding: 20px 0 22px;
+}
+.form-grid__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.form-grid__label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-card--aside {
+  display: grid;
+  gap: 14px;
+  padding: 22px 22px 24px;
+}
+.form-card--aside h2 {
+  margin: 0;
+}
+.offer-editor__approve {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--pp-radius-small);
+  background: var(--pp-paper);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.offer-editor__approve [data-slot="checkbox"][data-checked] {
+  background: var(--pp-ink);
+  color: var(--pp-surface);
+}
+.form-card--aside [type="submit"] {
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .offer-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .offer-editor__aside {
+    position: static;
+  }
+}
+@container (max-width: 560px) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-row__label {
+    padding-top: 0;
+  }
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.form-card__header:not(.verification-questions__header) {
+  display: grid;
+  gap: 0;
+}
+.form-card textarea.form-row__long {
+  min-height: 220px;
+  max-height: 340px;
+  overflow-y: auto;
+  field-sizing: fixed;
+}

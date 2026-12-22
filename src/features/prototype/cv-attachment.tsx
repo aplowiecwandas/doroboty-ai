@@ -1,4 +1,5 @@
 import { FileText } from "lucide-react";
+import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import people from "./data/people.json" with { type: "json" };
 
@@ -11,12 +12,14 @@ const candidateFiles = new Map([
 export function CvAttachment({
   candidateId,
   fallbackText,
+  textContent,
   layout = "stack",
   preview = false,
   contextLabel = "CV z momentu aplikowania",
 }: {
   candidateId: string;
   fallbackText: string;
+  textContent?: ReactNode;
   layout?: "stack" | "row";
   preview?: boolean;
   contextLabel?: string;
@@ -34,10 +37,12 @@ export function CvAttachment({
             <span>{contextLabel}</span>
           </div>
         </div>
-        <p className="cv-text whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>
+        <p className="cv-text whitespace-pre-wrap text-sm leading-relaxed">
+          {textContent ?? fallbackText}
+        </p>
       </div>
     ) : (
-      <p className="whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>
+      <p className="whitespace-pre-wrap text-sm leading-relaxed">{textContent ?? fallbackText}</p>
     );
   const href = `${import.meta.env.BASE_URL}cv/${filename}`;
   return (
@@ -72,6 +77,7 @@ export function CvAttachment({
           </a>
         </div>
       </div>
+      {textContent && <p className="cv-text record-cv-transcript">{textContent}</p>}
       {preview && (
         <iframe className="cv-preview" title="Podgląd CV (PDF)" src={`${href}#view=FitH`} />
       )}

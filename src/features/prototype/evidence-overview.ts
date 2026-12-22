@@ -16,16 +16,17 @@ export const candidateOverviewPath = (jobId: string) =>
 const byName = new Intl.Collator("pl", { sensitivity: "base" });
 const surname = (name: string) => name.split(/\s+/).at(-1) ?? name;
 
-function hasExampleMaterials(application: Application) {
-  return (
-    application.jobId === verificationJobId &&
-    application.exampleDataLabel === verificationExampleDataLabel &&
-    verificationMaterials.some(
-      ({ candidateId, materials }) =>
-        candidateId === application.candidateId &&
-        materials.cv.text.trim() === application.cv &&
-        materials.exampleApplicationAnswer.text.trim() === application.answer,
-    )
+export function getExampleVerificationMaterials(application: Application) {
+  if (
+    application.jobId !== verificationJobId ||
+    application.exampleDataLabel !== verificationExampleDataLabel
+  )
+    return undefined;
+  return verificationMaterials.find(
+    ({ candidateId, materials }) =>
+      candidateId === application.candidateId &&
+      materials.cv.text.trim() === application.cv &&
+      materials.exampleApplicationAnswer.text.trim() === application.answer,
   );
 }
 
@@ -44,7 +45,7 @@ export function getEvidenceOverview(state: State, jobId: string) {
     )
     .map((application) => {
       const { id, candidateName, stage } = application;
-      const eligible = hasExampleMaterials(application);
+      const eligible = getExampleVerificationMaterials(application);
       const cells = questions.map((question) => ({
         questionId: question.id,
         answer: eligible
@@ -55,15 +56,15 @@ export function getEvidenceOverview(state: State, jobId: string) {
         ({ answer }) =>
           answer.status !== "unavailable" && answer.response.evidence === "potwierdzone",
       ).length;
-      return { row: { id, candidateName, stage, cells }, confirmed };
+      return { id, candidateName, stage, cells, confirmed };
     });
 
   rankedRows.sort(
     (a, b) =>
       b.confirmed - a.confirmed ||
-      byName.compare(surname(a.row.candidateName), surname(b.row.candidateName)) ||
-      byName.compare(a.row.candidateName, b.row.candidateName) ||
-      a.row.id.localeCompare(b.row.id),
+      byName.compare(surname(a.candidateName), surname(b.candidateName)) ||
+      byName.compare(a.candidateName, b.candidateName) ||
+      a.id.localeCompare(b.id),
   );
   return {
     job: { id: job.id, title: job.title, hasExampleMaterials: job.id === verificationJobId },
@@ -73,6 +74,6 @@ export function getEvidenceOverview(state: State, jobId: string) {
       heading: verificationQuestionHeading(question),
     })),
     pendingQuestions: pendingQuestions.map(({ id, text }) => ({ id, text })),
-    rows: rankedRows.map(({ row }) => row),
+    rows: rankedRows,
   };
 }

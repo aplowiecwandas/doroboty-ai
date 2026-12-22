@@ -28,7 +28,15 @@ export const verificationRequestSchema = z.strictObject({
   question: verificationTextSchema,
 });
 
-const sourceFields = ["cv", "exampleApplicationAnswer", "examplePortfolioDescription"] as const;
+export const verificationSourceField = z.enum([
+  "cv",
+  "exampleApplicationAnswer",
+  "examplePortfolioDescription",
+]);
+export type VerificationCitation = {
+  sourceField: z.infer<typeof verificationSourceField>;
+  quote: string;
+};
 export const verificationMaterials = translator.candidates.map(({ candidateId }) => {
   const person = people.find((item) => item.id === candidateId)!;
   return {
@@ -40,11 +48,28 @@ export const verificationMaterials = translator.candidates.map(({ candidateId })
         text: person.exampleApplicationAnswer!,
       },
       examplePortfolioDescription: {
+        title: person.examplePortfolioTitle!,
         source: `Portfolio: ${person.examplePortfolioTitle}`,
         text: person.examplePortfolioDescription!,
       },
     },
   };
+});
+
+export const verificationAspectLabels = {
+  ownContribution: "Własny wkład",
+  outcome: "Rezultat",
+  context: "Kontekst",
+  verifiability: "Weryfikowalność",
+  fit: "Dopasowanie do oferty",
+};
+const aspectMark = z.enum(["✓", "✗"]);
+const verificationAspects = z.strictObject({
+  ownContribution: aspectMark,
+  outcome: aspectMark,
+  context: aspectMark,
+  verifiability: aspectMark,
+  fit: aspectMark,
 });
 
 const generatedAnswerSchema = z.strictObject({
@@ -53,11 +78,14 @@ const generatedAnswerSchema = z.strictObject({
   evidence: z.enum(["potwierdzone", "niepewne", "brak dowodu"]),
   rationale: z.string().trim().min(1).max(500),
   quote: z.string().min(1).max(500).nullable(),
-  sourceField: z.enum(sourceFields).nullable(),
+  sourceField: verificationSourceField.nullable(),
   followUpQuestions: z.array(verificationTextSchema).length(2),
+  // Saved v2 answers created before this field was introduced remain readable.
+  aspects: verificationAspects.optional(),
 });
+const providerAnswerSchema = generatedAnswerSchema.required({ aspects: true });
 export const verificationProviderSchema = z.strictObject({
-  answers: z.array(generatedAnswerSchema).length(verificationMaterials.length),
+  answers: z.array(providerAnswerSchema).length(verificationMaterials.length),
 });
 export type GeneratedVerificationAnswer = z.infer<typeof generatedAnswerSchema>;
 
@@ -73,8 +101,8 @@ function hasLiteralQuote(
   sourceField: string | null,
   quote: string | null,
 ) {
-  const field = sourceFields.find((name) => name === sourceField);
-  return !!field && !!quote && !!quote.trim() && materials[field].text.includes(quote);
+  const field = verificationSourceField.safeParse(sourceField);
+  return field.success && !!quote && !!quote.trim() && materials[field.data].text.includes(quote);
 }
 
 function isGrounded(answer: GeneratedVerificationAnswer) {
@@ -85,6 +113,7 @@ function isGrounded(answer: GeneratedVerificationAnswer) {
       answer.rating === "Brak odpowiedzi" &&
       answer.quote === null &&
       answer.sourceField === null &&
+      !Object.values(answer.aspects ?? {}).includes("✓") &&
       (answer.rationale.startsWith("W materiałach nie ma informacji o") ||
         answer.rationale === rejectedQuoteRationale)
     );
@@ -111,7 +140,7 @@ export function groundedVerificationAnswers(answers: unknown[]): GeneratedVerifi
         answer.candidateId === candidateId,
     );
     if (matches.length !== 1) return [];
-    const parsed = generatedAnswerSchema.safeParse(matches[0]);
+    const parsed = providerAnswerSchema.safeParse(matches[0]);
     if (parsed.success && isGrounded(parsed.data)) return [parsed.data];
 
     const claim = citedAnswerSchema.safeParse(matches[0]);
@@ -123,6 +152,13 @@ export function groundedVerificationAnswers(answers: unknown[]): GeneratedVerifi
         rating: "Brak odpowiedzi",
         evidence: "brak dowodu",
         rationale: rejectedQuoteRationale,
+        aspects: {
+          ownContribution: "✗",
+          outcome: "✗",
+          context: "✗",
+          verifiability: "✗",
+          fit: "✗",
+        },
         quote: null,
         sourceField: null,
         followUpQuestions: [

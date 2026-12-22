@@ -21,6 +21,7 @@ import { Empty, NotFound, PageTitle } from "./shell";
 import { candidateOverviewPath } from "./evidence-overview";
 import { candidateOverviewTitle } from "./verification-questions";
 import { VerificationQuestionsEditor } from "./verification-questions-editor";
+import "./offer-editor.css";
 
 const offerListAction = cn(
   buttonVariants({ variant: "outline", size: "xs" }),
@@ -164,146 +165,221 @@ export function EmployerJobEditor() {
     }
     if (run({ type: "publish", job: parsed.data })) navigate("/app/oferty");
   }
+  const conditions = [
+    ["category", "Kategoria", categoryLabels, existing?.category ?? "build"],
+    ["function", "Funkcja", functionLabels, existing?.function ?? "engineering"],
+    ["remoteStatus", "Tryb pracy", remoteLabels, existing?.remoteStatus ?? "hybrid"],
+    ["seniority", "Poziom", seniorityLabels, existing?.seniority ?? "mid"],
+    ["contract", "Umowa", contractLabels, existing?.contract ?? "employment"],
+  ] as const;
   return (
     <>
       <PageTitle action={existing && <EvidenceOverviewLink jobId={existing.id} />}>
         {existing ? "Edytuj ofertę" : "Nowa oferta"}
       </PageTitle>
-      <form className="prototype-form" onSubmit={publish}>
-        <Field label="Nazwa stanowiska">
-          <Input
-            required
-            maxLength={200}
-            value={title}
-            onChange={(e) => {
-              setTitle(e.target.value);
-              setApproved(false);
-            }}
-          />
-        </Field>
-        <Field label="Brief — kogo szukasz i do jakiego zadania?">
-          <Textarea
-            maxLength={12000}
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value);
-              setGenerated("");
-              setApproved(false);
-            }}
-          />
-        </Field>
-        <div>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={source.trim().length < 20 || title.trim().length < 3}
-            onClick={() => {
-              setGenerated(
-                `${title}\n\nO roli\n${source.trim().slice(0, 10000)}\n\nJak pracujemy\nŁączymy potrzeby użytkowników, odpowiedzialne wykorzystanie AI i mierzalne efekty.\n\nProces rekrutacji\nPrześlij aplikację i opowiedz o projekcie, w którym Twoje decyzje wpłynęły na wynik.`,
-              );
-              setApproved(false);
-            }}
-          >
-            Przygotuj opis z AI
-          </Button>
+      <form className="offer-editor" onSubmit={publish}>
+        <div className="offer-editor__main">
+          <section className="form-card" aria-labelledby="offer-content-heading">
+            <header className="form-card__header">
+              <h2 id="offer-content-heading">Treść oferty</h2>
+              <p>To zobaczą kandydaci. Na tej podstawie przygotujemy też pytania weryfikacyjne.</p>
+            </header>
+            <div className="form-row">
+              <label className="form-row__label" htmlFor="offer-title">
+                Nazwa stanowiska
+              </label>
+              <Input
+                id="offer-title"
+                required
+                maxLength={200}
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setApproved(false);
+                }}
+              />
+            </div>
+            <div className="form-row">
+              <div className="form-row__label">
+                <label htmlFor="offer-brief">Brief</label>
+                <span>Kogo szukasz i do jakiego zadania? AI przygotuje z tego opis.</span>
+              </div>
+              <div className="form-row__value">
+                <Textarea
+                  id="offer-brief"
+                  aria-label="Brief — kogo szukasz i do jakiego zadania?"
+                  maxLength={12000}
+                  value={source}
+                  placeholder="Np. Szukamy osoby, która usprawni obsługę zgłoszeń…"
+                  onChange={(e) => {
+                    setSource(e.target.value);
+                    setGenerated("");
+                    setApproved(false);
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="form-row__inline-action"
+                  disabled={source.trim().length < 20 || title.trim().length < 3}
+                  onClick={() => {
+                    setGenerated(
+                      `${title}\n\nO roli\n${source.trim().slice(0, 10000)}\n\nJak pracujemy\nŁączymy potrzeby użytkowników, odpowiedzialne wykorzystanie AI i mierzalne efekty.\n\nProces rekrutacji\nPrześlij aplikację i opowiedz o projekcie, w którym Twoje decyzje wpłynęły na wynik.`,
+                    );
+                    setApproved(false);
+                  }}
+                >
+                  Przygotuj opis z AI
+                </Button>
+                {generated && (
+                  <div className="form-proposal">
+                    <p className="form-proposal__label">Propozycja opisu</p>
+                    <p className="form-proposal__text">{generated}</p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setDescription(generated);
+                        if (!summary) setSummary(source.slice(0, 180));
+                        setApproved(false);
+                      }}
+                    >
+                      Użyj propozycji
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-row__label">
+                <label htmlFor="offer-summary">Krótkie podsumowanie</label>
+                <span>Jedno, dwa zdania na liście ofert.</span>
+              </div>
+              <Textarea
+                id="offer-summary"
+                required
+                minLength={10}
+                maxLength={12000}
+                rows={2}
+                value={summary}
+                onChange={(e) => {
+                  setSummary(e.target.value);
+                  setApproved(false);
+                }}
+              />
+            </div>
+            <div className="form-row">
+              <div className="form-row__label">
+                <label htmlFor="offer-description">Opis oferty</label>
+                <span>Pełna treść widoczna na stronie oferty.</span>
+              </div>
+              <Textarea
+                id="offer-description"
+                className="form-row__long"
+                required
+                minLength={30}
+                maxLength={12000}
+                value={description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  setApproved(false);
+                }}
+              />
+            </div>
+          </section>
+
+          {existing && <VerificationQuestionsEditor key={existing.id} jobId={existing.id} />}
+
+          <section className="form-card" aria-labelledby="offer-conditions-heading">
+            <header className="form-card__header">
+              <h2 id="offer-conditions-heading">Warunki</h2>
+              <p>Filtry i informacje widoczne przy ofercie.</p>
+            </header>
+            <div className="form-grid">
+              {conditions.map(([name, label, values, value]) => (
+                <div key={name} className="form-grid__field">
+                  <span className="form-grid__label">{label}</span>
+                  <FormSelect
+                    name={name}
+                    ariaLabel={label}
+                    defaultValue={value}
+                    options={Object.entries(values).map(([value, label]) => ({ value, label }))}
+                  />
+                </div>
+              ))}
+              <div className="form-grid__field">
+                <label className="form-grid__label" htmlFor="offer-location">
+                  Lokalizacja
+                </label>
+                <Input
+                  id="offer-location"
+                  name="location"
+                  required
+                  maxLength={200}
+                  defaultValue={existing?.locations.join(" / ") ?? "Warszawa"}
+                />
+              </div>
+              <div className="form-grid__field">
+                <label className="form-grid__label" htmlFor="offer-salary-min">
+                  Wynagrodzenie od (PLN brutto / mies.)
+                </label>
+                <Input
+                  id="offer-salary-min"
+                  name="salaryMin"
+                  type="number"
+                  min="0"
+                  defaultValue={existing?.salaryMin}
+                />
+              </div>
+              <div className="form-grid__field">
+                <label className="form-grid__label" htmlFor="offer-salary-max">
+                  Wynagrodzenie do (PLN brutto / mies.)
+                </label>
+                <Input
+                  id="offer-salary-max"
+                  name="salaryMax"
+                  type="number"
+                  min="0"
+                  defaultValue={existing?.salaryMax}
+                />
+              </div>
+            </div>
+          </section>
         </div>
-        {generated && (
-          <section className="prototype-panel">
-            <h2 className="mb-4">Propozycja opisu</h2>
-            <p className="whitespace-pre-wrap">{generated}</p>
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-5"
-              onClick={() => {
-                setDescription(generated);
-                if (!summary) setSummary(source.slice(0, 180));
-                setApproved(false);
-              }}
-            >
-              Użyj propozycji
+
+        <aside className="offer-editor__aside" aria-label="Publikacja">
+          <section className="form-card form-card--aside" aria-labelledby="offer-publish-heading">
+            <h2 id="offer-publish-heading">Publikacja</h2>
+            <p className="form-card__muted">
+              {existing
+                ? "Oferta jest opublikowana. Zmiany zapiszą się po ponownej publikacji."
+                : "Sprawdź treść i opublikuj ofertę."}
+            </p>
+            <label className="offer-editor__approve">
+              <Checkbox
+                checked={approved}
+                onCheckedChange={setApproved}
+                aria-label="Zatwierdzam treść oferty"
+              />
+              <span>Zatwierdzam treść oferty do publikacji.</span>
+            </label>
+            {error && (
+              <p role="alert" className="error-message">
+                {error}
+              </p>
+            )}
+            <Button type="submit" disabled={!approved}>
+              Opublikuj ofertę
             </Button>
           </section>
-        )}
-        <Field label="Krótkie podsumowanie">
-          <Textarea
-            required
-            minLength={10}
-            maxLength={12000}
-            value={summary}
-            onChange={(e) => {
-              setSummary(e.target.value);
-              setApproved(false);
-            }}
-          />
-        </Field>
-        <Field label="Opis oferty">
-          <Textarea
-            required
-            minLength={30}
-            maxLength={12000}
-            value={description}
-            onChange={(e) => {
-              setDescription(e.target.value);
-              setApproved(false);
-            }}
-          />
-        </Field>
-        {existing && <VerificationQuestionsEditor key={existing.id} jobId={existing.id} />}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {(
-            [
-              ["category", "Kategoria", categoryLabels, existing?.category ?? "build"],
-              ["function", "Funkcja", functionLabels, existing?.function ?? "engineering"],
-              ["remoteStatus", "Tryb pracy", remoteLabels, existing?.remoteStatus ?? "hybrid"],
-              ["seniority", "Poziom", seniorityLabels, existing?.seniority ?? "mid"],
-              ["contract", "Umowa", contractLabels, existing?.contract ?? "employment"],
-            ] as const
-          ).map(([name, label, values, value]) => (
-            <Field key={name} label={label}>
-              <FormSelect
-                name={name}
-                ariaLabel={label}
-                defaultValue={value}
-                options={Object.entries(values).map(([value, label]) => ({ value, label }))}
-              />
-            </Field>
-          ))}
-          <Field label="Lokalizacja">
-            <Input
-              name="location"
-              required
-              maxLength={200}
-              defaultValue={existing?.locations.join(" / ") ?? "Warszawa"}
-            />
-          </Field>
-          <Field label="Wynagrodzenie od (PLN brutto / mies.)">
-            <Input name="salaryMin" type="number" min="0" defaultValue={existing?.salaryMin} />
-          </Field>
-          <Field label="Wynagrodzenie do (PLN brutto / mies.)">
-            <Input name="salaryMax" type="number" min="0" defaultValue={existing?.salaryMax} />
-          </Field>
-        </div>
-        <label className="flex items-start gap-3">
-          <Checkbox
-            checked={approved}
-            onCheckedChange={setApproved}
-            aria-label="Zatwierdzam treść oferty"
-          />
-          <span>Zatwierdzam treść oferty do publikacji.</span>
-        </label>
-        {error && (
-          <p role="alert" className="error-message">
-            {error}
-          </p>
-        )}
-        <Button type="submit" disabled={!approved}>
-          Opublikuj ofertę
-        </Button>
+        </aside>
       </form>
     </>
   );
 }
+
 export function CompanyEditor() {
   const { state, run } = usePrototype();
   const person = currentPerson(state)!;

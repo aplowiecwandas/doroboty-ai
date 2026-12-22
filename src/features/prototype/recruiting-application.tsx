@@ -1,18 +1,51 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { getApplicationEvidence } from "./application-evidence";
+import {
+  emptyInterviewState,
+  EvidenceSummary,
+  InterviewTab,
+  VerificationTab,
+  type InterviewState,
+} from "./application-evidence-panel";
 import { ApplicationRecord } from "./application-record";
 import { nextStages, stageLabels, type Application } from "./model";
 import { usePrototype } from "./store";
+
+const maxNoteLength = 12_000;
 
 export function RecruitingApplication({ application }: { application: Application }) {
   const { state, run } = usePrototype();
   const [note, setNote] = useState("");
   const [announcement, setAnnouncement] = useState("");
+  const [interviewByApplication, setInterviewByApplication] = useState<
+    Record<string, InterviewState>
+  >({});
+  const interviewState = interviewByApplication[application.id] ?? emptyInterviewState;
+  const setInterviewState = (update: (state: InterviewState) => InterviewState) =>
+    setInterviewByApplication((all) => ({
+      ...all,
+      [application.id]: update(all[application.id] ?? emptyInterviewState),
+    }));
   const statusRef = useRef<HTMLSpanElement>(null);
   const pendingFocus = useRef(false);
   const company = state.companies.find((item) => item.id === application.companyId);
   const availableStages = nextStages[application.stage];
+  const details = getApplicationEvidence(state, application);
+  const noteItems = new Set(note.split("\n").map((line) => line.trim().replace(/^(?:• |- )/, "")));
+
+  function addToNote(text: string) {
+    if (!availableStages.length || noteItems.has(text)) return;
+    const separator = note && !note.endsWith("\n") ? "\n" : "";
+    const updated = `${note}${separator}• ${text}`;
+    if (updated.length > maxNoteLength) {
+      setAnnouncement("Skróć notatkę, aby dodać kolejne pytanie.");
+      return;
+    }
+    setNote(updated);
+    setAnnouncement("Dodano do notatki rekrutacyjnej.");
+  }
 
   useLayoutEffect(() => {
     if (pendingFocus.current) {
@@ -21,14 +54,40 @@ export function RecruitingApplication({ application }: { application: Applicatio
     }
   }, [application.stage]);
 
+  const noteActions = { canAdd: availableStages.length > 0, items: noteItems, add: addToNote };
+
   return (
     <>
       <ApplicationRecord
+        key={application.id}
         application={application}
         companyName={company?.name ?? ""}
         audience="employer"
         history={application.events}
         statusRef={statusRef}
+        evidence={
+          details
+            ? {
+                portfolio: details.portfolio,
+                summary: <EvidenceSummary details={details} />,
+                verification: ({ showCitation, openTab }) => (
+                  <VerificationTab
+                    details={details}
+                    showCitation={showCitation}
+                    openTab={openTab}
+                  />
+                ),
+                interview: () => (
+                  <InterviewTab
+                    details={details}
+                    note={noteActions}
+                    state={interviewState}
+                    setState={setInterviewState}
+                  />
+                ),
+              }
+            : undefined
+        }
         footer={
           availableStages.length > 0 ? (
             <>
@@ -70,8 +129,8 @@ export function RecruitingApplication({ application }: { application: Applicatio
               id="recruiting-note"
               aria-label="Notatka rekrutacyjna (widoczna pracodawcy)"
               aria-describedby="recruiting-note-hint"
-              maxLength={12000}
-              rows={4}
+              maxLength={maxNoteLength}
+              rows={5}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder="Co warto sprawdzić w rozmowie?"

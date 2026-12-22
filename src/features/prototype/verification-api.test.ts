@@ -33,6 +33,13 @@ it("uses one structured request with fixture materials and turns a fabricated qu
     quote: index === 1 ? "Wymyślony cytat przypisany Julii." : null,
     sourceField: index === 1 ? "cv" : null,
     followUpQuestions: ["Jaką próbę wybrano?", "Co porównano?"],
+    aspects: {
+      ownContribution: "✗",
+      outcome: index === 1 ? "✓" : "✗",
+      context: "✗",
+      verifiability: "✗",
+      fit: "✗",
+    },
   }));
   const request = vi
     .fn<typeof fetch>()
@@ -51,6 +58,7 @@ it("uses one structured request with fixture materials and turns a fabricated qu
     evidence: "brak dowodu",
     quote: null,
     sourceField: null,
+    aspects: { outcome: "✗" },
   });
   expect(output[1].followUpQuestions).toHaveLength(2);
   expect(JSON.stringify(output)).not.toContain(answers[1].quote);
@@ -60,6 +68,9 @@ it("uses one structured request with fixture materials and turns a fabricated qu
   const payload = JSON.parse(String(options?.body));
   expect(payload.model).toBe("anthropic/claude-haiku-5.5");
   expect(payload.response_format.type).toBe("json_schema");
+  expect(payload.response_format.json_schema.schema.properties.answers.items.required).toContain(
+    "aspects",
+  );
   expect(JSON.stringify(payload.response_format.json_schema.schema)).not.toMatch(
     /minLength|maxLength|minItems|maxItems/,
   );
@@ -89,6 +100,7 @@ it("keeps a literal quote and omits the candidate whose output is missing", asyn
     quote,
     sourceField: "examplePortfolioDescription",
     followUpQuestions: ["Jak wyglądał proces?", "Co dało się sprawdzić?"],
+    aspects: { ownContribution: "✓", outcome: "✗", context: "✓", verifiability: "✗", fit: "✓" },
   };
   const request = vi
     .fn<typeof fetch>()

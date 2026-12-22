@@ -137,7 +137,9 @@ test("published job → saved offer/draft → submitted application → employer
   await page.reload();
   await page.getByRole("link", { name: "Product Designer do automatyzacji", exact: true }).click();
   const candidateUrl = page.url();
-  await expect(page.getByText("Match Score: 84%", { exact: true })).toBeVisible();
+  await expect(
+    page.locator(".record-meta").getByText("Match Score: 84%", { exact: true }),
+  ).toBeVisible();
   await choose(page, "Karolina Wiśniewska");
   await page.getByRole("link", { name: "Kandydaci", exact: true }).click();
   await page.getByLabel("Szukaj kandydata lub oferty").fill("Product Designer do automatyzacji");
@@ -880,7 +882,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       await page.evaluate(
         (key) =>
           JSON.parse(localStorage.getItem(key)!).applications.filter(
-            (item: { candidateId: string }) => item.candidateId === "candidate-anna",
+            (item: { candidateId: string; jobTitle: string }) =>
+              item.candidateId === "candidate-anna" && item.jobTitle === "AI Product Manager",
           ).length,
         STORAGE_KEY,
       ),

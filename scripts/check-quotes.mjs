@@ -4,17 +4,29 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const [people, translator] = await Promise.all([
+const [people, translator, marketplace] = await Promise.all([
   readFile(path.join(root, "src/features/prototype/data/people.json"), "utf8").then(JSON.parse),
   readFile(path.join(root, "src/features/prototype/data/translator.json"), "utf8").then(JSON.parse),
+  readFile(path.join(root, "src/features/prototype/data/marketplace.json"), "utf8").then(
+    JSON.parse,
+  ),
 ]);
 const candidateIds = translator.candidates.map((candidate) => candidate.candidateId);
 const peopleById = new Map(people.map((person) => [person.id, person]));
 const ratings = new Set(["Mocna", "Częściowa", "Słaba", "Brak odpowiedzi"]);
 const evidenceLevels = new Set(["potwierdzone", "niepewne", "brak dowodu"]);
 const aspects = ["ownContribution", "outcome", "context", "verifiability", "fit"];
+const applicationSources = new Set([
+  "cv",
+  "exampleApplicationAnswer",
+  "examplePortfolioDescription",
+]);
+const expectedDifferentiators = { "candidate-anna": 2, "candidate-julia": 1, "candidate-pawel": 0 };
+const offer = marketplace.jobs.find(({ id }) => id === translator.job.id);
+assert.ok(offer, "The translator's offer is missing from marketplace.json");
 let questionQuotes = 0;
 let panelQuotes = 0;
+let differentiatorQuotes = 0;
 let questionNearestFragments = 0;
 let panelNearestFragments = 0;
 const directEvidenceQuotes = new Set();
@@ -116,6 +128,26 @@ for (const candidate of translator.candidates) {
     peopleById.get(candidate.candidateId)?.exampleDataLabel,
     translator.exampleDataLabel,
   );
+  const { candidateId, differentiators, differentiatorOpening } = candidate;
+  assert.equal(differentiators.length, expectedDifferentiators[candidateId]);
+  if (!differentiators.length) {
+    assert.ok(differentiatorOpening.topic.trim());
+    assert.ok(differentiatorOpening.question.trim().endsWith("?"));
+  }
+  for (const item of differentiators) {
+    assert.ok(applicationSources.has(item.sourceField), `${candidateId}: unreachable source`);
+    exactQuote({ candidateId, ...item });
+    assert.ok(
+      item.offerExcerpt.trim() && offer.description.includes(item.offerExcerpt),
+      `${candidateId}: excerpt is not literal in the offer`,
+    );
+    assert.ok(item.title.trim() && item.relevance.trim(), `${candidateId}: missing offer linkage`);
+    assert.ok(
+      item.followUpQuestion.trim().endsWith("?"),
+      `${candidateId}: missing interview question`,
+    );
+    differentiatorQuotes++;
+  }
 }
 
 for (const question of translator.questions) {
@@ -140,9 +172,13 @@ for (const question of translator.questions) {
         ["✓", "✗"].includes(evaluation.aspects[aspect]),
         `${question.id}: invalid ${aspect} mark`,
       );
-    if (verifyEvidence(evaluation, `${question.id}/${evaluation.candidateId}`) === "quote")
+    if (verifyEvidence(evaluation, `${question.id}/${evaluation.candidateId}`) === "quote") {
+      assert.ok(
+        applicationSources.has(evaluation.sourceField),
+        `${question.id}: unreachable source`,
+      );
       questionQuotes++;
-    else questionNearestFragments++;
+    } else questionNearestFragments++;
   }
 }
 
@@ -173,5 +209,5 @@ for (const hint of translator.aiRecruiterHints) {
 }
 
 console.log(
-  `Przegląd kandydatów: checked 12 question assessments (${questionQuotes} direct quotes, ${questionNearestFragments} non-evidence fragments) and 24 recruiter-panel answers (${panelQuotes} direct quotes, ${panelNearestFragments} non-evidence fragments); all excerpts are literal and correctly labelled.`,
+  `Przegląd kandydatów: checked 12 question assessments (${questionQuotes} direct quotes, ${questionNearestFragments} non-evidence fragments), 24 recruiter-panel answers (${panelQuotes} direct quotes, ${panelNearestFragments} non-evidence fragments), and ${differentiatorQuotes} differentiators with candidate and offer quotes. All excerpts are literal and correctly labelled.`,
 );

@@ -54,8 +54,9 @@ export function VerificationQuestionPicker({
             focusRef.current = element;
           }}
           type="button"
-          variant="outline"
+          variant="ghost"
           size="sm"
+          className="verification-questions__toggle"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           onClick={() => setExpanded(!open)}
@@ -85,9 +86,9 @@ export function VerificationQuestionPicker({
                   <span>{question}</span>
                   <Button
                     type="button"
-                    variant="outline"
-                    size="icon-xs"
-                    className="pointer-coarse:size-10"
+                    variant="ghost"
+                    size="xs"
+                    className="verification-questions__add"
                     aria-label={`Dodaj pytanie: ${question}`}
                     ref={(button) => {
                       if (button) suggestionRefs.current.set(question, button);
@@ -99,6 +100,7 @@ export function VerificationQuestionPicker({
                     }
                   >
                     <Plus className="size-4" aria-hidden="true" />
+                    Dodaj
                   </Button>
                 </li>
               ))}
@@ -122,13 +124,13 @@ export function VerificationQuestionPicker({
             <Button
               type="button"
               variant="outline"
-              size="icon-xs"
-              className="pointer-coarse:size-10"
+              size="sm"
               aria-label="Dodaj własne pytanie"
               disabled={disabled || !customText.success}
               onClick={() => customText.success && add(customText.data, "employer")}
             >
               <Plus className="size-4" aria-hidden="true" />
+              Dodaj
             </Button>
           </div>
         </div>

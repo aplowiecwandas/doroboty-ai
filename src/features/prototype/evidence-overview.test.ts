@@ -124,6 +124,13 @@ describe("offer evidence overview", () => {
           quote: verificationMaterials[2].materials.exampleApplicationAnswer.text.split(".")[0],
           rationale: "Materiały zawierają krótki opis.",
           followUpQuestions: ["Jak wyglądał proces?", "Co dało się sprawdzić?"],
+          aspects: {
+            ownContribution: "✗",
+            outcome: "✗",
+            context: "✓",
+            verifiability: "✗",
+            fit: "✓",
+          },
         },
       ]),
     });
