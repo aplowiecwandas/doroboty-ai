@@ -16,6 +16,7 @@ import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
+import { EmployerCandidatesPage } from "./candidates-list";
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -411,6 +412,11 @@ export function ApplyPage() {
   );
 }
 export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
+  if (employer) return <EmployerCandidatesPage />;
+  return <CandidateApplicationsList />;
+}
+
+function CandidateApplicationsList({ employer = false }: { employer?: boolean }) {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
